@@ -1,0 +1,11 @@
+# Semana 1: ingestão dos documentos
+python-dotenv          # lê o arquivo .env
+requests               # baixa as páginas da lei
+beautifulsoup4         # tira o texto limpo do HTML
+pypdf                  # tira o texto dos PDFs
+psycopg[binary]        # conecta o Python ao PostgreSQL
+pgvector               # ensina o psycopg a lidar com vetores
+sentence-transformers  # gera os embeddings (modelo bge-m3, local)
+
+# Testes
+pytest

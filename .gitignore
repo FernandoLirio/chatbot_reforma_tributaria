@@ -1,0 +1,19 @@
+# Segredos: NUNCA vão para o GitHub
+.env
+
+# Ambiente virtual (cada um cria o seu)
+.venv/
+
+# Arquivos que o Python gera sozinho
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Documentos baixados (podem ser grandes; a lista das fontes fica em data/fontes.csv)
+data/raw/*
+!data/raw/.gitkeep
+
+# Configurações pessoais do editor e do sistema
+.vscode/
+.DS_Store
+Thumbs.db
