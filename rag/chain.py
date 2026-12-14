@@ -23,7 +23,7 @@ from rag.retriever import buscar
 load_dotenv()
 
 # Quantos trechos da lei entregamos ao modelo em cada pergunta
-TRECHOS_POR_PERGUNTA = 5
+TRECHOS_POR_PERGUNTA = 6
 
 # O modelo fica no .env para dar para trocar sem mexer no código
 MODELO_LLM = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
@@ -36,7 +36,7 @@ def formatar_contexto(trechos: list[dict]) -> str:
         # tiramos a primeira linha (o "caminho" Livro > Título...), que é útil
         # para a busca mas só gastaria espaço aqui
         corpo = "\n".join(t["texto"].split("\n")[1:])
-        blocos.append(f"[Trecho {n}] {t['lei']}, art. {t['artigo']} ({t['capitulo']})\n{corpo}")
+        blocos.append(f"[Trecho {n}] Citar como: ({t['citacao']}) | Data da fonte: {t['data_fonte']}\n{corpo}")
     return "\n\n".join(blocos)
 
 
@@ -74,7 +74,7 @@ def responder(pergunta: str) -> dict:
     })
     fontes = []
     for t in trechos:
-        fonte = {"lei": t["lei"], "artigo": t["artigo"], "link": t["link"]}
+        fonte = {"citacao": t["citacao"], "link": t["link"]}
         if fonte not in fontes:  # artigo dividido em partes aparece uma vez só
             fontes.append(fonte)
     return {"resposta": resposta, "fontes": fontes, "data_base": data_base}
@@ -84,7 +84,7 @@ def imprimir(resultado: dict) -> None:
     print("\n" + resultado["resposta"])
     print(f"\nFontes consultadas (base de {resultado['data_base']}):")
     for f in resultado["fontes"]:
-        print(f"  - {f['lei']}, art. {f['artigo']}: {f['link']}")
+        print(f"  - {f['citacao']}: {f['link']}")
     print()
 
 

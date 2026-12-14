@@ -31,6 +31,8 @@ if _PASTA_DO_MODELO.exists():
 
 from sentence_transformers import SentenceTransformer  # noqa: E402 (import depois do ajuste acima)
 
+from ingest.enriquecer import enriquecer  # noqa: E402
+
 # Modelo de embeddings: gratuito, roda no seu computador e entende português.
 # Cada texto vira uma lista de 1024 números.
 MODELO = "BAAI/bge-m3"
@@ -52,11 +54,17 @@ CREATE TABLE IF NOT EXISTS chunks (
     subsecao    TEXT,
     link        TEXT,
     data_fonte  TEXT,
+    citacao     TEXT,
     texto       TEXT NOT NULL,
     embedding   VECTOR({DIMENSOES}) NOT NULL,
     -- versão do texto preparada para busca por palavra-chave (usaremos na semana 2)
     tsv         TSVECTOR GENERATED ALWAYS AS (to_tsvector('portuguese', texto)) STORED
 );
+
+-- a coluna "citacao" entrou depois (semana 2); este comando a cria em bancos
+-- antigos e preenche as linhas que já existiam
+ALTER TABLE chunks ADD COLUMN IF NOT EXISTS citacao TEXT;
+UPDATE chunks SET citacao = lei || ', art. ' || artigo WHERE citacao IS NULL;
 
 -- índice que acelera a busca por vetores parecidos
 CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
@@ -66,14 +74,14 @@ CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (tsv);
 
 INSERIR = """
 INSERT INTO chunks (id, lei, artigo, parte, livro, titulo, capitulo, secao, subsecao,
-                    link, data_fonte, texto, embedding)
+                    link, data_fonte, citacao, texto, embedding)
 VALUES (%(id)s, %(lei)s, %(artigo)s, %(parte)s, %(livro)s, %(titulo)s, %(capitulo)s,
-        %(secao)s, %(subsecao)s, %(link)s, %(data_fonte)s, %(texto)s, %(embedding)s)
+        %(secao)s, %(subsecao)s, %(link)s, %(data_fonte)s, %(citacao)s, %(texto)s, %(embedding)s)
 ON CONFLICT (id) DO UPDATE SET
     texto = EXCLUDED.texto, embedding = EXCLUDED.embedding,
     livro = EXCLUDED.livro, titulo = EXCLUDED.titulo, capitulo = EXCLUDED.capitulo,
     secao = EXCLUDED.secao, subsecao = EXCLUDED.subsecao,
-    link = EXCLUDED.link, data_fonte = EXCLUDED.data_fonte
+    link = EXCLUDED.link, data_fonte = EXCLUDED.data_fonte, citacao = EXCLUDED.citacao
 """
 
 
@@ -100,7 +108,10 @@ def conectar() -> psycopg.Connection:
 
 def ler_chunks(caminho: Path) -> list[dict]:
     with caminho.open(encoding="utf-8") as f:
-        return [json.loads(linha) for linha in f if linha.strip()]
+        chunks = [json.loads(linha) for linha in f if linha.strip()]
+    for c in chunks:  # arquivos gerados antes de existir o campo "citacao"
+        c.setdefault("citacao", f"{c['lei']}, art. {c['artigo']}")
+    return chunks
 
 
 def main() -> None:
@@ -108,8 +119,9 @@ def main() -> None:
         print("Uso: python -m ingest.embed <chunks.jsonl>")
         sys.exit(1)
 
-    chunks = ler_chunks(Path(sys.argv[1]))
-    print(f"Chunks lidos: {len(chunks)}")
+    chunks = [enriquecer(c) for c in ler_chunks(Path(sys.argv[1]))]
+    enriquecidos = sum(1 for c in chunks if "[Referências:" in c["texto"])
+    print(f"Chunks lidos: {len(chunks)} ({enriquecidos} com referências de tributos acrescentadas)")
 
     modelo = carregar_modelo()
 

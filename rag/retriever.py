@@ -35,7 +35,7 @@ def _obter_modelo():
     return _modelo
 
 
-COLUNAS = "id, lei, artigo, parte, capitulo, secao, link, data_fonte, texto"
+COLUNAS = "id, lei, artigo, parte, capitulo, secao, link, data_fonte, citacao, texto"
 
 BUSCA_VETORIAL = f"""
 SELECT {COLUNAS} FROM chunks
@@ -120,7 +120,32 @@ def juntar_com_rrf(*listas: list[dict]) -> list[dict]:
     return [por_id[i] for i in ordem]
 
 
-def buscar(pergunta: str, k: int = 5) -> list[dict]:
+# Fontes explicativas (não são lei). Elas são escritas em linguagem parecida
+# com a das perguntas, então tendem a "ganhar" da lei na busca. Limitamos
+# quantas entram, para a lei sempre ter espaço na resposta.
+PREFIXOS_EXPLICATIVOS = ("fazenda_",)
+MAX_EXPLICATIVOS = 2
+
+
+def eh_explicativo(trecho: dict) -> bool:
+    return trecho["id"].startswith(PREFIXOS_EXPLICATIVOS)
+
+
+def diversificar(trechos: list[dict], k: int, max_explicativos: int = MAX_EXPLICATIVOS) -> list[dict]:
+    """Pega os k melhores, mas com no máximo `max_explicativos` que não sejam lei."""
+    escolhidos, explicativos = [], 0
+    for t in trechos:
+        if eh_explicativo(t):
+            if explicativos >= max_explicativos:
+                continue
+            explicativos += 1
+        escolhidos.append(t)
+        if len(escolhidos) == k:
+            break
+    return escolhidos
+
+
+def buscar(pergunta: str, k: int = 6) -> list[dict]:
     """Devolve os k trechos mais relevantes para a pergunta."""
     expandida = expandir_pergunta(pergunta)
     vetor = _obter_modelo().encode(expandida, normalize_embeddings=True)
@@ -136,7 +161,7 @@ def buscar(pergunta: str, k: int = 5) -> list[dict]:
     resultado = juntar_com_rrf(por_significado, por_palavras)
     # artigos citados pelo número vão na frente, sem repetir
     ids_citados = {c["id"] for c in citados}
-    return (citados + [r for r in resultado if r["id"] not in ids_citados])[:k]
+    return diversificar(citados + [r for r in resultado if r["id"] not in ids_citados], k)
 
 
 if __name__ == "__main__":
@@ -144,4 +169,4 @@ if __name__ == "__main__":
     print(f"Pergunta expandida: {expandir_pergunta(pergunta)}\n")
     for trecho in buscar(pergunta):
         primeira_linha = trecho["texto"].split("\n")[1][:120]
-        print(f"{trecho['lei']}, art. {trecho['artigo']} (parte {trecho['parte']}): {primeira_linha}...")
+        print(f"{trecho['citacao']} (parte {trecho['parte']}): {primeira_linha}...")

@@ -55,6 +55,7 @@ class Chunk:
     subsecao: str
     link: str         # link direto para o artigo no Planalto
     data_fonte: str
+    citacao: str      # como citar na resposta, ex.: "LC 214/2025, art. 5"
     texto: str        # o que vai virar embedding
 
 
@@ -156,6 +157,7 @@ def gerar_chunks(linhas: list[str]) -> list[Chunk]:
                 subsecao=pos["Subseção"],
                 link=link_do_artigo(artigo["numero"]),
                 data_fonte=DATA_FONTE,
+                citacao=f"{LEI}, art. {artigo['numero']}",
                 texto=contexto + "\n" + "\n".join(parte),
             ))
     return chunks
