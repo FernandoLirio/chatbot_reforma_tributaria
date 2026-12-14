@@ -13,6 +13,9 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 
+# Texto extraído (dá para gerar de novo a qualquer momento com o extract.py)
+data/processed/
+
 # Configurações pessoais do editor e do sistema
 .vscode/
 .DS_Store

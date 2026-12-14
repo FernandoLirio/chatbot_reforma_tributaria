@@ -1,0 +1,122 @@
+"""
+Gera os embeddings (vetores) de cada chunk e salva tudo no PostgreSQL/pgvector.
+
+Uso (na pasta do projeto, com a .venv ativa e o Docker rodando):
+    python -m ingest.embed data/processed/lc214_2025_chunks.jsonl
+
+Pode rodar de novo quantas vezes quiser: chunks que já existem no banco
+são atualizados (não ficam duplicados).
+"""
+
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import psycopg
+from dotenv import load_dotenv
+from pgvector.psycopg import register_vector
+from sentence_transformers import SentenceTransformer
+
+# Modelo de embeddings: gratuito, roda no seu computador e entende português.
+# Cada texto vira uma lista de 1024 números.
+MODELO = "BAAI/bge-m3"
+DIMENSOES = 1024
+
+# Quantos chunks o modelo processa de uma vez. Se faltar memória, diminua.
+LOTE = 16
+
+CRIAR_TABELA = f"""
+CREATE TABLE IF NOT EXISTS chunks (
+    id          TEXT PRIMARY KEY,
+    lei         TEXT NOT NULL,
+    artigo      TEXT NOT NULL,
+    parte       INTEGER NOT NULL,
+    livro       TEXT,
+    titulo      TEXT,
+    capitulo    TEXT,
+    secao       TEXT,
+    subsecao    TEXT,
+    link        TEXT,
+    data_fonte  TEXT,
+    texto       TEXT NOT NULL,
+    embedding   VECTOR({DIMENSOES}) NOT NULL,
+    -- versão do texto preparada para busca por palavra-chave (usaremos na semana 2)
+    tsv         TSVECTOR GENERATED ALWAYS AS (to_tsvector('portuguese', texto)) STORED
+);
+
+-- índice que acelera a busca por vetores parecidos
+CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
+-- índice que acelera a busca por palavras
+CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (tsv);
+"""
+
+INSERIR = """
+INSERT INTO chunks (id, lei, artigo, parte, livro, titulo, capitulo, secao, subsecao,
+                    link, data_fonte, texto, embedding)
+VALUES (%(id)s, %(lei)s, %(artigo)s, %(parte)s, %(livro)s, %(titulo)s, %(capitulo)s,
+        %(secao)s, %(subsecao)s, %(link)s, %(data_fonte)s, %(texto)s, %(embedding)s)
+ON CONFLICT (id) DO UPDATE SET
+    texto = EXCLUDED.texto, embedding = EXCLUDED.embedding,
+    livro = EXCLUDED.livro, titulo = EXCLUDED.titulo, capitulo = EXCLUDED.capitulo,
+    secao = EXCLUDED.secao, subsecao = EXCLUDED.subsecao,
+    link = EXCLUDED.link, data_fonte = EXCLUDED.data_fonte
+"""
+
+
+def carregar_modelo() -> SentenceTransformer:
+    """Carrega o bge-m3. Na primeira vez ele é baixado (cerca de 2 GB) e fica guardado."""
+    import torch
+
+    dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"Carregando o modelo {MODELO} na {'placa de vídeo (GPU)' if dispositivo == 'cuda' else 'CPU'}...")
+    modelo = SentenceTransformer(MODELO, device=dispositivo)
+    # Nossos chunks têm no máximo ~1.000 tokens; limitar economiza memória.
+    modelo.max_seq_length = 1024
+    return modelo
+
+
+def conectar() -> psycopg.Connection:
+    """Conecta ao banco usando o DATABASE_URL do arquivo .env."""
+    load_dotenv()
+    conexao = psycopg.connect(os.environ["DATABASE_URL"])
+    conexao.execute("CREATE EXTENSION IF NOT EXISTS vector")
+    register_vector(conexao)  # ensina o psycopg a enviar e receber vetores
+    return conexao
+
+
+def ler_chunks(caminho: Path) -> list[dict]:
+    with caminho.open(encoding="utf-8") as f:
+        return [json.loads(linha) for linha in f if linha.strip()]
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        print("Uso: python -m ingest.embed <chunks.jsonl>")
+        sys.exit(1)
+
+    chunks = ler_chunks(Path(sys.argv[1]))
+    print(f"Chunks lidos: {len(chunks)}")
+
+    modelo = carregar_modelo()
+
+    inicio = time.time()
+    vetores = modelo.encode(
+        [c["texto"] for c in chunks],
+        batch_size=LOTE,
+        normalize_embeddings=True,  # deixa todos os vetores do mesmo "tamanho", para comparar só a direção
+        show_progress_bar=True,
+    )
+    print(f"Embeddings gerados em {time.time() - inicio:.0f} segundos")
+
+    with conectar() as conexao:
+        conexao.execute(CRIAR_TABELA)
+        with conexao.cursor() as cursor:
+            cursor.executemany(INSERIR, [{**c, "embedding": v} for c, v in zip(chunks, vetores)])
+        total = conexao.execute("SELECT count(*) FROM chunks").fetchone()[0]
+    print(f"Pronto! A tabela 'chunks' tem {total} linhas.")
+
+
+if __name__ == "__main__":
+    main()
