@@ -17,7 +17,19 @@ from pathlib import Path
 import psycopg
 from dotenv import load_dotenv
 from pgvector.psycopg import register_vector
-from sentence_transformers import SentenceTransformer
+
+# Se o modelo já foi baixado, avisamos às bibliotecas da Hugging Face para
+# trabalharem "offline". Sem isso, toda vez que o modelo é carregado elas
+# consultam o site para ver se há versão nova, e o site responde com o erro
+# 429 (excesso de pedidos) quando isso acontece muitas vezes.
+# Precisa vir ANTES de importar o sentence_transformers, que lê essa variável.
+_PASTA_DO_MODELO = (
+    Path(os.getenv("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub" / "models--BAAI--bge-m3"
+)
+if _PASTA_DO_MODELO.exists():
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
+from sentence_transformers import SentenceTransformer  # noqa: E402 (import depois do ajuste acima)
 
 # Modelo de embeddings: gratuito, roda no seu computador e entende português.
 # Cada texto vira uma lista de 1024 números.

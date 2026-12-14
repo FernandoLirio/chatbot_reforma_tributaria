@@ -9,3 +9,7 @@ sentence-transformers  # gera os embeddings (modelo bge-m3, local)
 
 # Testes
 pytest
+
+# Semana 2: o RAG
+langchain-core          # monta o fluxo pergunta -> prompt -> modelo -> resposta
+langchain-google-genai  # conecta o LangChain ao Gemini

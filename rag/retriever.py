@@ -1,0 +1,147 @@
+"""
+Busca híbrida: encontra os trechos da lei mais relevantes para uma pergunta.
+
+Combina três buscas:
+  1. Vetorial (por significado): acha "crédito de insumos" mesmo que a lei
+     diga "apropriação de créditos sobre aquisições".
+  2. Por palavra-chave (full-text search do PostgreSQL): boa para termos
+     exatos, como "Simples Nacional" ou "nanoempreendedor".
+  3. Por número de artigo: se a pergunta cita "art. 5º", esse artigo
+     entra direto no topo.
+
+As listas 1 e 2 são juntadas com a técnica RRF (Reciprocal Rank Fusion).
+
+Teste rápido:
+    python -m rag.retriever "o que diz o art. 5º?"
+"""
+
+import re
+import sys
+
+from ingest.embed import carregar_modelo, conectar
+
+# Quantos candidatos cada busca traz antes de juntar
+CANDIDATOS = 20
+# Constante do RRF (60 é o valor usado no artigo original da técnica)
+K_RRF = 60
+
+_modelo = None  # o modelo é carregado uma vez só e reaproveitado
+
+
+def _obter_modelo():
+    global _modelo
+    if _modelo is None:
+        _modelo = carregar_modelo()
+    return _modelo
+
+
+COLUNAS = "id, lei, artigo, parte, capitulo, secao, link, data_fonte, texto"
+
+BUSCA_VETORIAL = f"""
+SELECT {COLUNAS} FROM chunks
+ORDER BY embedding <=> %(vetor)s
+LIMIT %(limite)s
+"""
+
+# plainto_tsquery junta as palavras com E (todas obrigatórias), o que é rígido
+# demais para uma pergunta inteira. Trocamos o E (&) por OU (|) e deixamos o
+# ts_rank_cd dar nota maior para quem tem mais palavras da pergunta.
+BUSCA_PALAVRAS = f"""
+WITH consulta AS (
+    SELECT to_tsquery('simple',  -- 'simple': as palavras já vêm reduzidas ao radical
+           replace(plainto_tsquery('portuguese', %(pergunta)s)::text, '&', '|')) AS q
+)
+SELECT {COLUNAS} FROM chunks, consulta
+WHERE tsv @@ consulta.q
+ORDER BY ts_rank_cd(tsv, consulta.q) DESC
+LIMIT %(limite)s
+"""
+
+BUSCA_ARTIGO = f"SELECT {COLUNAS} FROM chunks WHERE artigo = %(artigo)s ORDER BY parte"
+
+# "art. 5º", "artigo 218-A", "Art 12"
+RE_ARTIGO_CITADO = re.compile(r"\bart(?:igo)?\.?\s*(\d+)\s*(?:º|°|o)?(?:\s*-\s*([A-Za-z]))?\b", re.IGNORECASE)
+
+
+# Siglas que as pessoas usam na pergunta, mas que a lei costuma escrever por extenso.
+# Expandir a sigla ajuda as duas buscas: o modelo de embeddings entende melhor
+# "Imposto sobre Bens e Serviços" do que "IBS" sozinho.
+GLOSSARIO = {
+    "IBS": "Imposto sobre Bens e Serviços",
+    "CBS": "Contribuição Social sobre Bens e Serviços",
+    "IS": "Imposto Seletivo",
+    "ICMS": "Imposto sobre Circulação de Mercadorias e Serviços",
+    "ISS": "Imposto sobre Serviços",
+    "IPI": "Imposto sobre Produtos Industrializados",
+    "PIS": "Contribuição para o PIS/Pasep",
+    "COFINS": "Contribuição para o Financiamento da Seguridade Social",
+    "ZFM": "Zona Franca de Manaus",
+    "MEI": "Microempreendedor Individual",
+}
+
+
+def expandir_pergunta(pergunta: str) -> str:
+    """'O que é IBS/CBS?' -> 'O que é IBS (Imposto sobre Bens e Serviços) e CBS (...)?'
+
+    Também troca a barra por " e ": o PostgreSQL leria "IBS/CBS" como uma
+    palavra só (parecida com um caminho de arquivo) e não acharia nada.
+    """
+    texto = re.sub(r"\s*/\s*", " e ", pergunta)
+    for sigla, extenso in GLOSSARIO.items():
+        # "IS" só em maiúsculas, para não confundir com outras palavras
+        flags = 0 if sigla == "IS" else re.IGNORECASE
+        texto = re.sub(rf"\b{sigla}\b", f"{sigla} ({extenso})", texto, count=1, flags=flags)
+    return texto
+
+
+def _como_dicionarios(cursor) -> list[dict]:
+    nomes = [coluna.name for coluna in cursor.description]
+    return [dict(zip(nomes, linha)) for linha in cursor.fetchall()]
+
+
+def artigos_citados(pergunta: str) -> list[str]:
+    """'O que diz o art. 7-a?' -> ['7-A']"""
+    return [n + (f"-{letra.upper()}" if letra else "") for n, letra in RE_ARTIGO_CITADO.findall(pergunta)]
+
+
+def juntar_com_rrf(*listas: list[dict]) -> list[dict]:
+    """Reciprocal Rank Fusion: cada lista "vota" nos seus resultados.
+
+    Quem está em 1º lugar numa lista ganha 1/(60+1) pontos, em 2º ganha
+    1/(60+2), e assim por diante. Somamos os pontos de todas as listas.
+    Um trecho que aparece bem colocado nas duas buscas sobe para o topo.
+    """
+    pontos, por_id = {}, {}
+    for lista in listas:
+        for posicao, item in enumerate(lista, start=1):
+            pontos[item["id"]] = pontos.get(item["id"], 0) + 1 / (K_RRF + posicao)
+            por_id[item["id"]] = item
+    ordem = sorted(pontos, key=pontos.get, reverse=True)
+    return [por_id[i] for i in ordem]
+
+
+def buscar(pergunta: str, k: int = 5) -> list[dict]:
+    """Devolve os k trechos mais relevantes para a pergunta."""
+    expandida = expandir_pergunta(pergunta)
+    vetor = _obter_modelo().encode(expandida, normalize_embeddings=True)
+    with conectar() as conexao:
+        por_significado = _como_dicionarios(
+            conexao.execute(BUSCA_VETORIAL, {"vetor": vetor, "limite": CANDIDATOS}))
+        por_palavras = _como_dicionarios(
+            conexao.execute(BUSCA_PALAVRAS, {"pergunta": expandida, "limite": CANDIDATOS}))
+        citados = []
+        for artigo in artigos_citados(pergunta):
+            citados += _como_dicionarios(conexao.execute(BUSCA_ARTIGO, {"artigo": artigo}))
+
+    resultado = juntar_com_rrf(por_significado, por_palavras)
+    # artigos citados pelo número vão na frente, sem repetir
+    ids_citados = {c["id"] for c in citados}
+    return (citados + [r for r in resultado if r["id"] not in ids_citados])[:k]
+
+
+if __name__ == "__main__":
+    pergunta = " ".join(sys.argv[1:]) or "O que diz o art. 5º?"
+    print(f"Pergunta expandida: {expandir_pergunta(pergunta)}\n")
+    for trecho in buscar(pergunta):
+        primeira_linha = trecho["texto"].split("\n")[1][:120]
+        print(f"{trecho['lei']}, art. {trecho['artigo']} (parte {trecho['parte']}): {primeira_linha}...")
