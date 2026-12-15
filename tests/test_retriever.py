@@ -32,3 +32,9 @@ def test_limita_fontes_explicativas():
     assert [t["id"] for t in escolhidos] == [
         "fazenda_pr_2023-perg-0", "fazenda_pr_2023-perg-1", "lc214_2025-art-1",
     ]
+
+
+def test_rrf_com_peso_menor_para_a_segunda_lista():
+    a = [{"id": "x"}, {"id": "y"}]
+    b = [{"id": "y"}, {"id": "x"}]
+    assert juntar_com_rrf(a, b, pesos=[1.0, 0.3])[0]["id"] == "x"

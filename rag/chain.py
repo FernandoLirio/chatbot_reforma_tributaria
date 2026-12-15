@@ -77,7 +77,7 @@ def responder(pergunta: str) -> dict:
         fonte = {"citacao": t["citacao"], "link": t["link"]}
         if fonte not in fontes:  # artigo dividido em partes aparece uma vez só
             fontes.append(fonte)
-    return {"resposta": resposta, "fontes": fontes, "data_base": data_base}
+    return {"resposta": resposta, "fontes": fontes, "data_base": data_base, "trechos": trechos}
 
 
 def imprimir(resultado: dict) -> None:

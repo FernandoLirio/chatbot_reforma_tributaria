@@ -1,0 +1,6 @@
+data,modo,descricao,recuperacao,citacao,correcao,fidelidade,fora_escopo
+2026-12-15_0730,so-busca,primeira medição,82%,,,,
+2026-12-15_0808,so-busca (vetorial),só vetorial,96%,,,,
+2026-12-15_0808,so-busca (palavras),só palavras,21%,,,,
+2026-12-15_081019,so-busca hibrida (peso palavras 0.5),peso 0.5,86%,,,,
+2026-12-15_081031,so-busca hibrida (peso palavras 0.25),peso 0.25,89%,,,,

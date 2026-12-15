@@ -24,6 +24,18 @@ from ingest.embed import carregar_modelo, conectar
 CANDIDATOS = 20
 # Constante do RRF (60 é o valor usado no artigo original da técnica)
 K_RRF = 60
+# Quanto o voto da busca por palavras vale na busca híbrida, comparado ao da
+# busca vetorial (1.0). Experimento de 2026-12-15 (eval/avaliar.py --so-busca,
+# 28 perguntas), medindo se o trecho certo aparece entre os 6 primeiros:
+#   só palavras ............ 21%
+#   híbrida, peso 1.0 ...... 82%
+#   híbrida, peso 0.5 ...... 86%
+#   híbrida, peso 0.25 ..... 89%
+#   só vetorial ............ 96%   <- melhor, virou o padrão (MODO_PADRAO)
+# Quanto menos a busca por palavras "vota", melhor fica: neste projeto ela
+# só atrapalha, porque o texto da lei usa palavras diferentes das perguntas.
+PESO_PALAVRAS = 0.25
+MODO_PADRAO = "vetorial"
 
 _modelo = None  # o modelo é carregado uma vez só e reaproveitado
 
@@ -104,17 +116,19 @@ def artigos_citados(pergunta: str) -> list[str]:
     return [n + (f"-{letra.upper()}" if letra else "") for n, letra in RE_ARTIGO_CITADO.findall(pergunta)]
 
 
-def juntar_com_rrf(*listas: list[dict]) -> list[dict]:
+def juntar_com_rrf(*listas: list[dict], pesos: list[float] | None = None) -> list[dict]:
     """Reciprocal Rank Fusion: cada lista "vota" nos seus resultados.
 
     Quem está em 1º lugar numa lista ganha 1/(60+1) pontos, em 2º ganha
     1/(60+2), e assim por diante. Somamos os pontos de todas as listas.
     Um trecho que aparece bem colocado nas duas buscas sobe para o topo.
+    Os `pesos` dizem quanto vale o voto de cada lista (padrão: todas iguais).
     """
+    pesos = pesos or [1.0] * len(listas)
     pontos, por_id = {}, {}
-    for lista in listas:
+    for lista, peso in zip(listas, pesos):
         for posicao, item in enumerate(lista, start=1):
-            pontos[item["id"]] = pontos.get(item["id"], 0) + 1 / (K_RRF + posicao)
+            pontos[item["id"]] = pontos.get(item["id"], 0) + peso / (K_RRF + posicao)
             por_id[item["id"]] = item
     ordem = sorted(pontos, key=pontos.get, reverse=True)
     return [por_id[i] for i in ordem]
@@ -145,20 +159,31 @@ def diversificar(trechos: list[dict], k: int, max_explicativos: int = MAX_EXPLIC
     return escolhidos
 
 
-def buscar(pergunta: str, k: int = 6) -> list[dict]:
-    """Devolve os k trechos mais relevantes para a pergunta."""
+def buscar(pergunta: str, k: int = 6, modo: str = MODO_PADRAO) -> list[dict]:
+    """Devolve os k trechos mais relevantes para a pergunta.
+
+    modo: "hibrida" (significado + palavras), "vetorial" (só significado) ou
+    "palavras" (só palavras). O padrão é "vetorial", o que mediu melhor; os
+    outros modos ficam para novos experimentos. Em qualquer modo, artigos
+    citados pelo número na pergunta ("art. 346") entram na frente.
+    """
     expandida = expandir_pergunta(pergunta)
     vetor = _obter_modelo().encode(expandida, normalize_embeddings=True)
     with conectar() as conexao:
         por_significado = _como_dicionarios(
             conexao.execute(BUSCA_VETORIAL, {"vetor": vetor, "limite": CANDIDATOS}))
-        por_palavras = _como_dicionarios(
-            conexao.execute(BUSCA_PALAVRAS, {"pergunta": expandida, "limite": CANDIDATOS}))
+        por_palavras = []
+        if modo != "vetorial":  # não gasta tempo com uma busca que não será usada
+            por_palavras = _como_dicionarios(
+                conexao.execute(BUSCA_PALAVRAS, {"pergunta": expandida, "limite": CANDIDATOS}))
         citados = []
         for artigo in artigos_citados(pergunta):
             citados += _como_dicionarios(conexao.execute(BUSCA_ARTIGO, {"artigo": artigo}))
 
-    resultado = juntar_com_rrf(por_significado, por_palavras)
+    if modo == "hibrida":
+        resultado = juntar_com_rrf(por_significado, por_palavras, pesos=[1.0, PESO_PALAVRAS])
+    else:
+        resultado = juntar_com_rrf(por_significado if modo == "vetorial" else por_palavras)
     # artigos citados pelo número vão na frente, sem repetir
     ids_citados = {c["id"] for c in citados}
     return diversificar(citados + [r for r in resultado if r["id"] not in ids_citados], k)
