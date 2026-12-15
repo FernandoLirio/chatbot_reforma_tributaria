@@ -90,8 +90,16 @@ def carregar_modelo() -> SentenceTransformer:
     import torch
 
     dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Carregando o modelo {MODELO} na {'placa de vídeo (GPU)' if dispositivo == 'cuda' else 'CPU'}...")
-    modelo = SentenceTransformer(MODELO, device=dispositivo)
+    # EMBED_PRECISAO=fp16 guarda cada número do modelo em 2 bytes em vez de 4.
+    # Usamos na versão publicada (Streamlit Cloud, limite de ~2,7 GB): medido
+    # em 2026-12-15 com deploy/medir_memoria.py, ficou em ~1,8 GB e com
+    # vetores 0,9998 parecidos com os do fp32, então os vetores já salvos
+    # no banco (fp32) continuam valendo. No PC, o padrão segue fp32.
+    precisao = os.getenv("EMBED_PRECISAO", "fp32")
+    tipo = torch.float16 if precisao == "fp16" else torch.float32
+    print(f"Carregando o modelo {MODELO} ({precisao}) na "
+          f"{'placa de vídeo (GPU)' if dispositivo == 'cuda' else 'CPU'}...")
+    modelo = SentenceTransformer(MODELO, device=dispositivo, model_kwargs={"torch_dtype": tipo})
     # Nossos chunks têm no máximo ~1.000 tokens; limitar economiza memória.
     modelo.max_seq_length = 1024
     return modelo
