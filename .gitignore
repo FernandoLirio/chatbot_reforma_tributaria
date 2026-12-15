@@ -23,3 +23,6 @@ Thumbs.db
 
 # Medições locais de memória (deploy/medir_memoria.py)
 deploy/medicoes/
+
+# Segredos do Streamlit (endereço do banco, chave do Gemini): NUNCA vão para o GitHub
+.streamlit/secrets.toml

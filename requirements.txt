@@ -13,3 +13,6 @@ pytest
 # Semana 2: o RAG
 langchain-core          # monta o fluxo pergunta -> prompt -> modelo -> resposta
 langchain-google-genai  # conecta o LangChain ao Gemini
+
+# Semana 3: a tela
+streamlit               # cria a página do chat só com Python
