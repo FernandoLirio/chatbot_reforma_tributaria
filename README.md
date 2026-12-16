@@ -1,7 +1,136 @@
-# Chatbot da Reforma Tributária (RAG)
+# 📚 Chatbot da Reforma Tributária (RAG)
 
-Chatbot que responde perguntas sobre a reforma tributária do consumo (IBS, CBS e Imposto Seletivo) com base na legislação oficial, citando a lei e o artigo de cada resposta.
+Chatbot que responde perguntas sobre a Reforma Tributária do consumo no Brasil (IBS, CBS e Imposto Seletivo) **com base no texto da lei**, citando o artigo de cada afirmação e com link para a fonte oficial.
 
-> Ferramenta educacional. Não substitui orientação de contador ou advogado.
+**👉 Teste online:** https://chatbotreformatributaria-okif7eetbquhdyfkdgkv28.streamlit.app/
 
-🚧 Em construção.
+> ⚠️ **Projeto educacional e de portfólio.** As respostas são geradas por IA e podem conter erros. Não substitui a orientação de um contador ou advogado. Confira sempre o artigo citado.
+
+---
+
+## Como funciona
+
+O chatbot usa **RAG** (*Retrieval-Augmented Generation*, ou geração aumentada por busca). Em vez de confiar no que o modelo de IA "lembra", ele primeiro **busca os artigos da lei** mais relevantes e só depois pede ao modelo que responda **usando apenas esses trechos**.
+
+```
+Pergunta ─► embedding (bge-m3) ─► busca no PostgreSQL/pgvector ─► 6 trechos mais parecidos
+                                                                        │
+            Resposta com citações ◄── Gemini (só pode usar os trechos) ◄┘
+```
+
+1. **Ingestão:** os textos oficiais são baixados, limpos (trechos revogados e riscados são removidos) e cortados **por artigo**. Cada trecho guarda livro, título, capítulo e seção, a citação pronta ("LC 214/2025, art. 346") e o link direto para o artigo no Planalto.
+2. **Embeddings:** cada trecho vira um vetor de 1.024 números com o modelo **bge-m3** (multilíngue, roda localmente, sem custo).
+3. **Busca:** a pergunta também vira vetor, e o PostgreSQL com **pgvector** (índice HNSW) devolve os trechos de significado mais próximo. Se a pergunta citar um artigo ("o que diz o art. 5º?"), ele entra direto.
+4. **Resposta:** o **Gemini** recebe a pergunta e os trechos, com regras rígidas: responder só com base neles, citar a fonte de cada afirmação e dizer "Não encontrei essa informação" quando não houver base.
+
+## Fontes
+
+| Fonte | Versão |
+|---|---|
+| [LC 214/2025](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm) (texto compilado) | baixado em 11/12/2026, com as alterações da LC 227/2026 |
+| [EC 132/2023](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm) | texto original, incluindo os artigos da Constituição e do ADCT alterados |
+| [Perguntas e Respostas do Ministério da Fazenda](https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/arquivos/perguntas-e-respostas-reforma-tributaria_.pdf) | ago/2023 (anterior à lei final; usado só para explicar conceitos, e a lei tem prioridade) |
+
+Ao todo são **773 trechos**.
+
+## Avaliação
+
+Criei um conjunto de **31 perguntas de teste** (definições, cronograma da transição, casos práticos e 3 perguntas fora do tema), cada uma com a fonte esperada. O script `eval/avaliar.py` mede:
+
+| Métrica | O que mede | Resultado |
+|---|---|---|
+| Recuperação | a busca trouxe o artigo certo? | **96%** |
+| Citação | a resposta citou o artigo certo? | **96%** |
+| Correção | a resposta está certa? (avaliada por um LLM "juiz") | **96%** |
+| Fidelidade | tudo o que a resposta afirma está nos trechos? | **100%** |
+| Fora do escopo | recusou perguntas fora do tema (IR, IPVA, futebol)? | **100%** |
+
+### Um achado: a busca híbrida foi pior
+
+Muitos tutoriais recomendam combinar busca por significado com busca por palavras-chave (busca híbrida). Medi as duas formas aqui, só a etapa de busca, nas 28 perguntas dentro do tema:
+
+| Tipo de busca | Recuperação |
+|---|---|
+| Só palavras-chave | 21% |
+| Híbrida (pesos iguais) | 82% |
+| Híbrida (peso 0,25 para palavras) | 89% |
+| **Só por significado (vetorial)** | **96%** |
+
+O texto jurídico quase nunca usa as mesmas palavras de quem pergunta. A lei diz "fica instituída a contribuição", e a pessoa pergunta "o que é a CBS?". Por isso a busca por palavras atrapalhava mais do que ajudava, e o padrão do projeto passou a ser a busca vetorial. **Medir antes de decidir** foi a principal lição do projeto.
+
+### Limitações conhecidas
+
+- Pergunta "Quando a CBS começa a ser cobrada de verdade?": o chatbot responde 2026 (alíquota de teste de 0,9%), sem mencionar que esse valor é compensável (art. 348). Por isso, na prática a cobrança efetiva começa em 2027.
+- Pergunta sobre o Simples Nacional: a busca não encontra o art. 41 da LC 214, e a resposta se apoia no material da Fazenda de 2023.
+- A base é uma "foto" da legislação na data indicada. Mudanças posteriores exigem reprocessar os textos.
+
+## Tecnologias
+
+- **Python**, **LangChain** (`langchain-core`, `langchain-google-genai`)
+- **PostgreSQL + pgvector**: Docker no desenvolvimento, [Neon](https://neon.com) (plano gratuito) na versão publicada, com usuário só leitura
+- **bge-m3** via `sentence-transformers` (em meia precisão, fp16, na nuvem, para caber em ~1,8 GB de memória)
+- **Gemini 3.5 Flash-Lite** (plano gratuito)
+- **Streamlit** (interface) e **Streamlit Community Cloud** (hospedagem gratuita)
+- **pytest** (testes) e avaliação própria com LLM-como-juiz
+
+Custo total do projeto: **R$ 0**.
+
+### Proteções da versão pública
+
+- Limite de perguntas por visitante e por dia, para proteger a cota gratuita do Gemini
+- Cache de respostas: perguntas repetidas não gastam cota
+- Banco acessado por um usuário que **só pode ler** (apagar ou alterar é recusado)
+- Nenhuma chave ou senha no repositório (`.env` e `.streamlit/secrets.toml` ficam no `.gitignore`)
+
+## Estrutura
+
+```
+ingest/   extração, divisão por artigo, enriquecimento e embeddings
+rag/      busca (retriever.py), prompts e a chain com o Gemini
+app/      interface em Streamlit e regras de limite
+eval/     perguntas de teste, script de avaliação e histórico das medições
+deploy/   medição de memória para a hospedagem
+tests/    testes automatizados (pytest)
+```
+
+## Como rodar no seu computador
+
+Pré-requisitos: Python 3.12+, Docker e uma chave gratuita do Gemini ([Google AI Studio](https://aistudio.google.com/apikey)).
+
+```bash
+git clone https://github.com/FernandoLirio/chatbot_reforma_tributaria.git
+cd chatbot_reforma_tributaria
+python -m venv .venv
+# Windows: .venv\Scripts\activate    |    Linux/Mac: source .venv/bin/activate
+pip install -r requirements.txt
+
+cp .env.example .env        # preencha GOOGLE_API_KEY e uma senha para o banco
+docker compose up -d        # sobe o PostgreSQL com pgvector
+```
+
+Baixe os textos das [fontes](#fontes) para `data/raw/` e gere a base:
+
+```bash
+python -m ingest.extract data/raw/lc214_2025_compilado.html data/processed/lc214_2025.txt
+python -m ingest.chunk data/processed/lc214_2025.txt data/processed/lc214_2025_chunks.jsonl
+python -m ingest.embed data/processed/lc214_2025_chunks.jsonl
+# (o mesmo para a EC 132 com ingest.chunk_emenda e para o PDF da Fazenda com ingest.faq_pdf)
+```
+
+E então:
+
+```bash
+python -m rag.chain "Qual a alíquota da CBS em 2026?"   # no terminal
+streamlit run app/streamlit_app.py                       # interface no navegador
+pytest                                                    # testes
+python -m eval.avaliar --so-busca                         # avaliação da busca (sem gastar cota)
+```
+
+## Próximos passos
+
+- Simulador de preço usando a [calculadora oficial da Receita Federal](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular): quanto de IBS/CBS incide sobre um produto e quanto repassar ao consumidor
+- Incluir mais normas e regulamentações conforme forem publicadas
+
+---
+
+Feito por [Fernando Lirio](https://github.com/FernandoLirio) como projeto de aprendizado em IA aplicada.
