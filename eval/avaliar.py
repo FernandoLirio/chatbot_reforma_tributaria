@@ -73,7 +73,10 @@ def julgar(juiz, linha: dict, resposta: str, trechos: list[dict]) -> dict:
     prompt = PROMPT_JUIZ.format(
         pergunta=linha["pergunta"],
         esperada=linha["resposta_esperada"],
-        trechos="\n\n".join(f"({t['citacao']}) {t['texto'][:1500]}" for t in trechos),
+        # O juiz precisa ver os trechos INTEIROS: na 1ª avaliação completa eles
+        # eram cortados em 1.500 caracteres e o juiz marcava como "inventado"
+        # o que estava no fim do trecho (ex.: art. 127 e art. 26, parte 4).
+        trechos="\n\n".join(f"({t['citacao']}) {t['texto']}" for t in trechos),
         resposta=resposta,
     )
     texto = chamar_com_paciencia(lambda: juiz.invoke(prompt).content)

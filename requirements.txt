@@ -1,3 +1,8 @@
+# Busca o PyTorch na versão só-CPU (bem menor). Sem isto, no Linux (Streamlit
+# Cloud) o pip baixaria a versão com placa de vídeo (CUDA), com vários GB a mais.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+
 # Semana 1: ingestão dos documentos
 python-dotenv          # lê o arquivo .env
 requests               # baixa as páginas da lei
