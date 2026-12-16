@@ -13,6 +13,7 @@ este arquivo INTEIRO de novo, de cima para baixo. Por isso:
     fica em cache, com @st.cache_resource e @st.cache_data.
 """
 
+import logging
 import os
 import sys
 from pathlib import Path
@@ -124,7 +125,9 @@ def responder(pergunta: str) -> dict:
         if erro_de_cota(erro):
             return {"resposta": "A cota gratuita do Gemini acabou por agora. "
                                 "Tente de novo daqui a pouco ou amanhã."}
-        st.session_state.ultimo_erro = repr(erro)
+        # O visitante vê uma mensagem simples, mas o erro completo vai para o
+        # log (Manage app, no Streamlit Cloud), senão não teríamos como investigar.
+        logging.exception("Erro ao responder a pergunta: %r", pergunta)
         return {"resposta": "Algo deu errado ao gerar a resposta. Tente de novo em instantes."}
     st.session_state.perguntas_feitas += 1
     return resultado
