@@ -108,7 +108,15 @@ def carregar_modelo() -> SentenceTransformer:
 def conectar() -> psycopg.Connection:
     """Conecta ao banco usando o DATABASE_URL do arquivo .env."""
     load_dotenv()
-    conexao = psycopg.connect(os.environ["DATABASE_URL"])
+    endereco = os.environ.get("DATABASE_URL", "").strip()
+    if not endereco:
+        # Sem esta checagem, o psycopg tenta um banco "local" e o erro fica
+        # confuso ("No such file or directory"). Melhor dizer o que falta.
+        raise RuntimeError(
+            "DATABASE_URL está vazio. No PC, confira o .env; no GitHub Actions, o segredo "
+            "DATABASE_URL_LEITURA; no Cloud Run, as variáveis do serviço."
+        )
+    conexao = psycopg.connect(endereco)
     conexao.execute("CREATE EXTENSION IF NOT EXISTS vector")
     register_vector(conexao)  # ensina o psycopg a enviar e receber vetores
     return conexao
