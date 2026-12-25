@@ -21,6 +21,7 @@ import csv
 import json
 import os
 import re
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -132,6 +133,9 @@ def main() -> None:
                         help="tipo de busca (só com --so-busca), para comparar")
     parser.add_argument("--peso-palavras", type=float, default=None,
                         help="peso da busca por palavras na busca híbrida (ex.: 0.5)")
+    parser.add_argument("--minimo-recuperacao", type=float, default=None,
+                        help="falha (código de saída 1) se a recuperação ficar abaixo deste %% (ex.: 90). "
+                             "Usado no GitHub Actions para barrar mudanças que pioram a busca.")
     args = parser.parse_args()
 
     import rag.retriever
@@ -250,6 +254,34 @@ def main() -> None:
         EM_ANDAMENTO.unlink()  # avaliação completa: o arquivo de progresso não é mais necessário
     print(f"\nDetalhes salvos em {arquivo}")
     print(f"Histórico atualizado em {HISTORICO}")
+
+    escrever_resumo_github(modo, resumo, falhas)
+    if args.minimo_recuperacao is not None:
+        valores = coluna("recuperacao")
+        nota = 100 * sum(valores) / len(valores) if valores else 0
+        if nota < args.minimo_recuperacao:
+            print(f"\n❌ Recuperação de {nota:.0f}% ficou abaixo do mínimo de {args.minimo_recuperacao:.0f}%.")
+            sys.exit(1)  # código diferente de 0 = "falhou" para o GitHub Actions
+        print(f"\n✅ Recuperação de {nota:.0f}% (mínimo exigido: {args.minimo_recuperacao:.0f}%).")
+
+
+def escrever_resumo_github(modo: str, resumo: dict, falhas: list[dict]) -> None:
+    """No GitHub Actions, mostra o resultado como uma tabela na página da execução.
+
+    O GitHub cria um arquivo e avisa o caminho na variável GITHUB_STEP_SUMMARY;
+    o que escrevermos nele (em Markdown) aparece no resumo da execução.
+    Fora do GitHub a variável não existe, e a função não faz nada.
+    """
+    caminho = os.getenv("GITHUB_STEP_SUMMARY")
+    if not caminho:
+        return
+    linhas = [f"### Avaliação: {modo}", "", "| Métrica | Resultado |", "|---|---|"]
+    linhas += [f"| {nome} | {valor} |" for nome, valor in resumo.items()]
+    if falhas:
+        linhas += ["", "**Perguntas em que a busca não trouxe a fonte esperada:**"]
+        linhas += [f"- [{d['id']}] {d['pergunta']}" for d in falhas]
+    with open(caminho, "a", encoding="utf-8") as f:
+        f.write("\n".join(linhas) + "\n")
 
 
 if __name__ == "__main__":

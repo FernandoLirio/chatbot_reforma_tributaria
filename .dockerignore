@@ -1,0 +1,12 @@
+# O que NÃO entra no container: segredos, ambiente local e arquivos grandes
+.env
+.streamlit/secrets.toml
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/processed/
+eval/resultados/
+deploy/medicoes/

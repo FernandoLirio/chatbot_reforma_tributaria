@@ -1,0 +1,91 @@
+# Avaliação automática do chatbot (GitHub Actions)
+#
+# A cada push ou pull request, o GitHub liga um computador Linux temporário e:
+#   1. roda os testes (pytest);
+#   2. mede a busca nas perguntas de teste (eval/avaliar.py --so-busca), usando
+#      o banco do Neon com o usuário só leitura. Se a recuperação ficar abaixo
+#      de 90%, a execução falha e o commit ganha um ❌ no GitHub.
+# A avaliação completa (com o Gemini respondendo e corrigindo) gasta cota, então
+# só roda quando você pede: aba Actions → "Avaliação" → Run workflow.
+#
+# Segredos usados (Settings → Secrets and variables → Actions):
+#   DATABASE_URL_LEITURA  endereço do Neon com o usuário app_leitura
+#   GOOGLE_API_KEY        chave do Gemini de desenvolvimento (só na avaliação completa)
+
+name: Avaliação
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      completa:
+        description: "Rodar também a avaliação completa com o Gemini (gasta cota)"
+        type: boolean
+        default: false
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip                      # guarda as bibliotecas entre execuções
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+  busca:
+    needs: testes                         # só mede a busca se os testes passaram
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL_LEITURA }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # O bge-m3 tem 2,3 GB: guardamos em cache para não baixar a cada execução
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: modelo-bge-m3
+      - name: Medir a recuperação
+        run: python -m eval.avaliar --so-busca --descricao "GitHub Actions ${{ github.sha }}" --minimo-recuperacao 90
+      - uses: actions/upload-artifact@v4   # o CSV com o detalhe de cada pergunta
+        if: always()
+        with:
+          name: resultado-busca
+          path: eval/resultados/*.csv
+
+  completa:
+    if: github.event_name == 'workflow_dispatch' && inputs.completa
+    needs: busca
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL_LEITURA }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GEMINI_MODEL: gemini-3.5-flash-lite
+      EVAL_MODELO_JUIZ: gemini-3.5-flash-lite
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: modelo-bge-m3
+      - name: Avaliação completa (Gemini responde e corrige)
+        run: python -m eval.avaliar --descricao "GitHub Actions ${{ github.sha }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultado-completo
+          path: eval/resultados/*.csv
