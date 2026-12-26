@@ -2,7 +2,7 @@
 
 Chatbot que responde perguntas sobre a Reforma Tributária do consumo no Brasil (IBS, CBS e Imposto Seletivo) **com base no texto da lei**, citando o artigo de cada afirmação e com link para a fonte oficial.
 
-**👉 Teste online:** https://chatbotreformatributaria-okif7eetbquhdyfkdgkv28.streamlit.app/
+**👉 Teste online:** https://chatbot-reforma-pbf4lswkrq-uk.a.run.app/
 
 > ⚠️ **Projeto educacional e de portfólio.** As respostas são geradas por IA e podem conter erros. Não substitui a orientação de um contador ou advogado. Confira sempre o artigo citado.
 
@@ -70,7 +70,7 @@ O texto jurídico quase nunca usa as mesmas palavras de quem pergunta. A lei diz
 - **PostgreSQL + pgvector**: Docker no desenvolvimento, [Neon](https://neon.com) (plano gratuito) na versão publicada, com usuário só leitura
 - **bge-m3** via `sentence-transformers` (em meia precisão, fp16, na nuvem, para caber em ~1,8 GB de memória)
 - **Gemini 3.5 Flash-Lite** (plano gratuito)
-- **Streamlit** (interface) e **Streamlit Community Cloud** (hospedagem gratuita)
+- **Streamlit** (interface) e **Google Cloud Run** (hospedagem, container Docker que acorda sozinho a cada visita)
 - **pytest** (testes) e avaliação própria com LLM-como-juiz
 
 Custo total do projeto: **R$ 0**.
