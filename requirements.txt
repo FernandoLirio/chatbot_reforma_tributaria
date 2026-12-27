@@ -21,3 +21,8 @@ langchain-google-genai  # conecta o LangChain ao Gemini
 
 # Semana 3: a tela
 streamlit               # cria a página do chat só com Python
+
+# v2: a API (para outros sistemas usarem o chatbot)
+fastapi                 # cria a API e a página de documentação /docs
+uvicorn                 # o "servidor" que deixa a API no ar
+httpx2                  # usado pelos testes da API (TestClient)

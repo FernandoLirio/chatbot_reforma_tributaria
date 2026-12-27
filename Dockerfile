@@ -26,8 +26,14 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 COPY . .
 
 # O Cloud Run avisa em qual porta o app deve atender pela variável PORT (8080).
-CMD streamlit run app/streamlit_app.py \
-    --server.port=${PORT:-8080} \
-    --server.address=0.0.0.0 \
-    --server.headless=true \
-    --browser.gatherUsageStats=false
+# A MESMA imagem serve dois serviços: com SERVICO=api, liga a API (FastAPI);
+# sem nada, liga o chat (Streamlit). Como uma cozinha com dois balcões.
+CMD if [ "$SERVICO" = "api" ]; then \
+        exec uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8080}; \
+    else \
+        exec streamlit run app/streamlit_app.py \
+            --server.port=${PORT:-8080} \
+            --server.address=0.0.0.0 \
+            --server.headless=true \
+            --browser.gatherUsageStats=false; \
+    fi

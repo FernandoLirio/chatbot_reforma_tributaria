@@ -83,7 +83,7 @@ O texto jurídico quase nunca usa as mesmas palavras de quem pergunta. A lei diz
 - **PostgreSQL + pgvector**: Docker no desenvolvimento, [Neon](https://neon.com) (plano gratuito) na versão publicada, com usuário só leitura
 - **bge-m3** via `sentence-transformers` (em meia precisão, fp16, na nuvem, para caber em ~1,8 GB de memória)
 - **Gemini 3.5 Flash-Lite** (plano gratuito)
-- **Streamlit** (interface) e **Google Cloud Run** (hospedagem, container Docker que acorda sozinho a cada visita)
+- **Streamlit** (interface), **FastAPI** (API) e **Google Cloud Run** (hospedagem, container Docker que acorda sozinho a cada visita)
 - **pytest** (testes) e avaliação própria com LLM-como-juiz
 
 Custo total do projeto: **R$ 0**.
@@ -101,6 +101,7 @@ Custo total do projeto: **R$ 0**.
 ingest/   extração, divisão por artigo, enriquecimento e embeddings
 rag/      busca (retriever.py), prompts e a chain com o Gemini
 app/      interface em Streamlit e regras de limite
+api/      API em FastAPI, para outros sistemas usarem o chatbot
 eval/     perguntas de teste, script de avaliação e histórico das medições
 deploy/   medição de memória para a hospedagem
 tests/    testes automatizados (pytest)
@@ -135,9 +136,40 @@ E então:
 ```bash
 python -m rag.chain "Qual a alíquota da CBS em 2026?"   # no terminal
 streamlit run app/streamlit_app.py                       # interface no navegador
+uvicorn api.main:app --reload                             # API em http://127.0.0.1:8000/docs
 pytest                                                    # testes
 python -m eval.avaliar --so-busca                         # avaliação da busca (sem gastar cota)
 ```
+
+## API
+
+O mesmo chatbot, sem a tela, para outros sistemas usarem. Cada chamada precisa de uma chave de acesso no cabeçalho `X-API-Key`. A documentação interativa fica em `/docs`.
+
+```bash
+curl -X POST https://SEU-ENDERECO/perguntar \
+  -H "X-API-Key: sua-chave" -H "Content-Type: application/json" \
+  -d '{"pergunta": "O que é o split payment?"}'
+```
+
+Resposta:
+
+```json
+{
+  "resposta": "O split payment é ... (LC 214/2025, art. 31)",
+  "fontes": [{"citacao": "LC 214/2025, art. 31", "link": "https://www.planalto.gov.br/..."}],
+  "data_base": "2025-01-16",
+  "do_cache": false
+}
+```
+
+| Código | Quando |
+|---|---|
+| 200 | deu certo |
+| 401 | chave ausente ou inválida |
+| 422 | pergunta vazia ou com mais de 500 caracteres |
+| 429 | a chave (ou a API) atingiu o limite de perguntas do dia |
+| 503 | a cota gratuita do Gemini acabou por hoje |
+| 500 | erro interno (fica registrado nos logs) |
 
 ## Próximos passos
 
