@@ -12,8 +12,9 @@ Depois abra http://127.0.0.1:8000/docs, onde dá para testar no navegador.
 Rotas:
     GET  /saude       "estou de pé?" (sem chave; usada pelo Cloud Run)
     POST /perguntar   {"pergunta": "..."}  ->  resposta, fontes e data da base
+    POST /buscar      {"pergunta": "..."}  ->  só os trechos da lei, sem o Gemini
 
-Toda chamada a /perguntar precisa do cabeçalho X-API-Key com uma das chaves
+Toda chamada a /perguntar e /buscar precisa do cabeçalho X-API-Key com uma das chaves
 da variável de ambiente API_CHAVES (separadas por vírgula). Sem a variável,
 a API recusa tudo: é melhor ficar fechada do que aberta sem querer.
 """
@@ -40,6 +41,8 @@ log = logging.getLogger("api")
 
 LIMITE_DIARIO = int(os.getenv("LIMITE_DIARIO_API", "200"))      # todas as chaves somadas
 LIMITE_POR_CHAVE = int(os.getenv("LIMITE_POR_CHAVE", "100"))    # cada chave, por dia
+# /buscar não gasta cota do Gemini, só processador e banco: o limite é mais folgado
+LIMITE_BUSCAS_POR_CHAVE = int(os.getenv("LIMITE_BUSCAS_POR_CHAVE", "1000"))
 TAMANHO_CACHE = 500
 
 
@@ -68,6 +71,22 @@ class Resposta(BaseModel):
     do_cache: bool = Field(description="true = resposta repetida, não gastou cota do Gemini")
 
 
+class Busca(Pergunta):
+    quantidade: int = Field(default=5, ge=1, le=10, description="quantos trechos devolver")
+
+
+class Trecho(BaseModel):
+    citacao: str
+    link: str | None
+    data_fonte: str | None
+    eh_lei: bool = Field(description="false = material explicativo da Fazenda, anterior à lei final")
+    texto: str
+
+
+class Trechos(BaseModel):
+    trechos: list[Trecho]
+
+
 # ---------------------------------------------------------------- estado ----
 
 class Estado:
@@ -78,11 +97,17 @@ class Estado:
         self.cache: OrderedDict[str, dict] = OrderedDict()
         self.total = ContadorDiario(LIMITE_DIARIO)
         self.por_chave: dict[str, ContadorDiario] = {}
+        self.buscas: dict[str, ContadorDiario] = {}
 
     def contador_da_chave(self, chave: str) -> ContadorDiario:
         if chave not in self.por_chave:
             self.por_chave[chave] = ContadorDiario(LIMITE_POR_CHAVE)
         return self.por_chave[chave]
+
+    def contador_de_buscas(self, chave: str) -> ContadorDiario:
+        if chave not in self.buscas:
+            self.buscas[chave] = ContadorDiario(LIMITE_BUSCAS_POR_CHAVE)
+        return self.buscas[chave]
 
 
 estado = Estado()
@@ -98,7 +123,7 @@ def precarregar() -> None:
 @asynccontextmanager
 async def ciclo_de_vida(_app: FastAPI):
     if not chaves_validas():
-        log.warning("API_CHAVES está vazia: todas as chamadas a /perguntar serão recusadas.")
+        log.warning("API_CHAVES está vazia: todas as chamadas a /perguntar e /buscar serão recusadas.")
     precarregar()
     yield
 
@@ -171,3 +196,31 @@ def perguntar(dados: Pergunta, chave: str = Depends(conferir_chave)) -> dict:
             estado.cache.popitem(last=False)  # joga fora a mais antiga
     log.info("pergunta chave=%s em %.1fs: %r", apelido, time.perf_counter() - inicio, pergunta)
     return {**saida, "do_cache": False}
+
+
+@app.post("/buscar", response_model=Trechos)
+def buscar(dados: Busca, chave: str = Depends(conferir_chave)) -> dict:
+    """Só a busca, sem resposta escrita: não gasta cota do Gemini."""
+    apelido = chave[:4] + "…"
+    with estado.trava:
+        contador = estado.contador_de_buscas(chave)
+        if not contador.pode_perguntar():
+            raise HTTPException(status_code=429, detail=f"Esta chave atingiu o limite de {LIMITE_BUSCAS_POR_CHAVE} buscas hoje.")
+        contador.registrar()
+
+    from rag import retriever
+
+    inicio = time.perf_counter()
+    try:
+        achados = retriever.buscar(dados.pergunta.strip(), k=dados.quantidade)
+    except Exception as erro:  # noqa: BLE001 — quem chama não deve receber um erro técnico
+        log.exception("Erro ao buscar (chave=%s): %r", apelido, dados.pergunta)
+        raise HTTPException(status_code=500, detail="Erro interno ao buscar os artigos.") from erro
+
+    log.info("busca chave=%s em %.1fs: %r", apelido, time.perf_counter() - inicio, dados.pergunta)
+    return {"trechos": [{
+        "citacao": t["citacao"], "link": t["link"], "data_fonte": t["data_fonte"],
+        "eh_lei": not retriever.eh_explicativo(t),
+        # a 1ª linha é o "caminho" (Livro > Título...), útil só para a busca
+        "texto": "\n".join(t["texto"].split("\n")[1:]),
+    } for t in achados]}

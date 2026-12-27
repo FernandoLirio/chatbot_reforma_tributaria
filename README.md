@@ -162,6 +162,16 @@ Resposta:
 }
 ```
 
+Para receber só os artigos, sem resposta escrita e **sem gastar cota do Gemini**, use `/buscar` (`quantidade` é opcional, de 1 a 10):
+
+```bash
+curl -X POST https://SEU-ENDERECO/buscar \
+  -H "X-API-Key: sua-chave" -H "Content-Type: application/json" \
+  -d '{"pergunta": "crédito nas compras", "quantidade": 3}'
+```
+
+A chave fica sempre no servidor de quem chama, nunca no JavaScript da página: no navegador, qualquer visitante consegue vê-la.
+
 | Código | Quando |
 |---|---|
 | 200 | deu certo |
