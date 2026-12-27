@@ -124,7 +124,10 @@ def precarregar() -> None:
 async def ciclo_de_vida(_app: FastAPI):
     if not chaves_validas():
         log.warning("API_CHAVES está vazia: todas as chamadas a /perguntar e /buscar serão recusadas.")
-    precarregar()
+    # Em segundo plano: o Cloud Run só considera o serviço "de pé" quando a
+    # porta abre, e o uvicorn só abre a porta depois desta função. Se
+    # esperássemos o bge-m3 carregar aqui, o Cloud Run desistia antes.
+    threading.Thread(target=precarregar, daemon=True).start()
     yield
 
 

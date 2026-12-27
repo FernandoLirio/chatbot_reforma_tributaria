@@ -17,6 +17,7 @@ Teste rápido:
 
 import re
 import sys
+import threading
 
 from ingest.embed import carregar_modelo, conectar
 
@@ -40,10 +41,16 @@ MODO_PADRAO = "vetorial"
 _modelo = None  # o modelo é carregado uma vez só e reaproveitado
 
 
+# Trava para duas linhas de execução não carregarem o modelo ao mesmo tempo
+# (na API, o carregamento em segundo plano e uma pergunta que chega cedo).
+_trava_modelo = threading.Lock()
+
+
 def _obter_modelo():
     global _modelo
-    if _modelo is None:
-        _modelo = carregar_modelo()
+    with _trava_modelo:
+        if _modelo is None:
+            _modelo = carregar_modelo()
     return _modelo
 
 
