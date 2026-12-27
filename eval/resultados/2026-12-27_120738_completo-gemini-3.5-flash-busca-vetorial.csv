@@ -1,0 +1,440 @@
+id,tipo,pergunta,resposta,tempo_s,fontes_buscadas,recuperacao,citacao,correta,fiel,comentario_juiz
+1,direta,O que é o IBS?,"O **IBS (Imposto sobre Bens e Serviços)** é um imposto de competência compartilhada entre os Estados, o Distrito Federal e os Municípios (LC 214/2025, art. 1). Ele foi criado pela Reforma Tributária para substituir os impostos atuais sobre o consumo cobrados pelos estados e municípios, que são o ICMS e o ISS (Fazenda, Perguntas e Respostas (2023), pergunta 9).
+
+O IBS funciona no modelo de Imposto sobre Valor Adicionado (IVA) e possui as seguintes características principais:
+
+* **Base ampla de incidência:** Incide sobre praticamente todas as operações com bens materiais e imateriais (como direitos), além de serviços (Fazenda, Perguntas e Respostas (2023), pergunta 5).
+* **Tributação no destino:** O imposto é arrecadado em benefício do local onde está o consumidor final do bem ou serviço (Fazenda, Perguntas e Respostas (2023), pergunta 5).
+* **Não cumulatividade plena:** O imposto pago em etapas anteriores gera créditos imediatos para as empresas (inclusive na compra de máquinas, energia e material de uso). Na prática, isso evita que o imposto seja cobrado ""em cascata"" e faz com que ele recaia apenas sobre o consumo final (Fazenda, Perguntas e Respostas (2023), pergunta 5).
+* **Legislação uniforme:** Suas regras serão exatamente as mesmas em todo o território nacional (Fazenda, Perguntas e Respostas (2023), pergunta 5).
+* **Cobrança ""por fora"":** O imposto não compõe a sua própria base de cálculo, tornando o valor cobrado transparente para quem compra (Fazenda, Perguntas e Respostas (2023), pergunta 5).
+* **Desoneração de investimentos e exportações:** As exportações não pagam IBS, e o exportador recebe de volta o imposto pago na aquisição dos insumos. Além disso, investimentos das empresas geram aproveitamento imediato de créditos (Fazenda, Perguntas e Respostas (2023), pergunta 5).
+* **Incidência sobre importações:** Produtos e serviços importados têm a mesma tributação aplicável aos nacionais (Fazenda, Perguntas e Respostas (2023), pergunta 5).",24.5,"Fazenda, Perguntas e Respostas (2023), pergunta 5 | Fazenda, Perguntas e Respostas (2023), pergunta 9 | LC 214/2025, art. 1 | LC 214/2025, art. 69 | LC 214/2025, art. 128 | LC 214/2025, art. 12",True,True,True,True,"A resposta do chatbot está correta em relação ao gabarito, contém as informações principais e todas as afirmações estão totalmente apoiadas nos trechos fornecidos."
+2,direta,O que é a CBS?,"A **CBS (Contribuição Social sobre Bens e Serviços)** é um tributo de competência federal (da União) cobrado sobre a venda de mercadorias, produtos e prestação de serviços no Brasil (LC 214/2025, art. 1). 
+
+Na prática, a CBS funciona com o modelo de Imposto sobre Valor Adicionado (IVA) e possui as seguintes características principais (Fazenda, Perguntas e Respostas (2023), pergunta 5):
+
+* **Base ampla de incidência:** Alcança negócios com bens materiais e imateriais (como softwares) e serviços, incluindo vendas, locações, licenciamentos e trocas.
+* **Tributação no destino:** O imposto arrecadado vai para o local onde está o consumidor final do bem ou serviço.
+* **Não cumulatividade plena (imposto não cumulativo):** Os tributos pagos ao longo da produção e venda geram créditos imediatos para a empresa. Isso inclui compras de máquinas, equipamentos, energia elétrica e materiais administrativos. Dessa forma, a empresa não paga imposto sobre imposto, e a cobrança recai de fato no consumidor final.
+* **Cobrança ""por fora"":** A CBS não entra no cálculo dela mesma nem no de outros impostos, tornando o valor cobrado transparente no preço.
+* **Legislação uniforme:** As regras da CBS são exatamente as mesmas em todo o país.
+* **Desoneração de investimentos e exportações:** O exportador recebe de volta os tributos pagos nos seus insumos, e os investimentos das empresas geram aproveitamento e ressarcimento rápido de créditos.
+* **Incidência sobre importações:** Produtos e serviços vindos do exterior (inclusive digitais) pagam a mesma tributação dos nacionais.",16.1,"Fazenda, Perguntas e Respostas (2023), pergunta 5 | LC 214/2025, art. 6 | LC 214/2025, art. 128 | LC 214/2025, art. 1 | LC 214/2025, art. 6 | LC 214/2025, art. 347",True,True,True,True,A resposta está totalmente correta de acordo com o gabarito e é fiel aos trechos fornecidos.
+3,direta,O que é o Imposto Seletivo?,"O **Imposto Seletivo** é um tributo federal cobrado sobre a produção, extração, venda (comercialização) ou importação de produtos e serviços considerados prejudiciais à saúde ou ao meio ambiente (LC 214/2025, art. 409). 
+
+Ele possui caráter **extrafiscal**, o que significa que o seu objetivo principal não é arrecadar dinheiro para o governo, mas sim usar a tributação para desestimular o consumo ou a produção de itens nocivos (Fazenda, Perguntas e Respostas (2023), pergunta 24).
+
+---
+
+### Principais detalhes do imposto:
+
+* **Cobrança em etapa única:** O imposto incide uma única vez sobre o produto ou serviço. Não é permitido aproveitar créditos de etapas anteriores nem gerar créditos para abatimento em vendas futuras (LC 214/2025, art. 410).
+* **Quais itens são atingidos:** 
+  1. Veículos;
+  2. Embarcações e aeronaves;
+  3. Produtos fumígenos;
+  4. Bebidas alcoólicas;
+  5. Bebidas açucaradas;
+  6. Bens minerais e carvão mineral;
+  7. Concursos de prognósticos e *fantasy sport* (LC 214/2025, art. 409).
+* **Atenção às embalagens:** Para produtos fumígenos e bebidas alcoólicas, o imposto é aplicado quando estiverem acondicionados na **embalagem primária** — aquela que fica em contato direto com o produto e vai para o consumidor final (LC 214/2025, art. 409).",35.9,"LC 214/2025, art. 409 | Fazenda, Perguntas e Respostas (2023), pergunta 24 | LC 214/2025, art. 410 | LC 214/2025, art. 424 | LC 214/2025, art. 434 | LC 214/2025, art. 414",True,True,True,True,A resposta do chatbot está totalmente correta de acordo com o gabarito e é estritamente fiel às fontes fornecidas.
+4,direta,Sobre quais operações o IBS e a CBS incidem?,"Em regra, o **IBS e a CBS incidem sobre operações onerosas** (ou seja, negócios que envolvem algum tipo de pagamento ou contraprestação) com bens materiais, imateriais (como direitos) ou serviços (LC 214/2025, art. 4).
+
+### Operações em que há cobrança (operações onerosas)
+O imposto e a contribuição incidem sobre (LC 214/2025, art. 4):
+* **Vendas e transferências:** Compra e venda, troca ou permuta, dação em pagamento e outras formas de alienação;
+* **Uso e exploração:** Locação, licenciamento, concessão, cessão e arrendamento (inclusive mercantil);
+* **Serviços:** Qualquer tipo de prestação de serviços;
+* **Outros negócios:** Empréstimo remunerado (mútuo oneroso), criação onerosa de direitos reais e doações que tragam algum benefício de volta ao doador.
+
+Além disso, a tributação se aplica a **qualquer operação realizada pela empresa**, mesmo que envolva itens do seu patrimônio (ativo não circulante) ou ocorra em uma atividade que a empresa não faz habitualmente (LC 214/2025, art. 4). O IBS e a CBS também incidem sobre a **importação** de bens e serviços (Fazenda, Perguntas e Respostas (2023), pergunta 5).
+
+---
+
+### Casos específicos de operações gratuitas ou abaixo do valor de mercado
+Embora a regra seja tributar operações pagas, a lei prevê a incidência do IBS e da CBS em algumas situações gratuitas ou com desconto (LC 214/2025, art. 5):
+1. **Entrega de bens ou serviços a sócios, diretores, funcionários e familiares:** Quando o bem/serviço foi adquirido com direito a crédito de imposto ou foi produzido pela empresa e é entregue gratuitamente ou por valor abaixo do mercado a essas pessoas;
+2. **Brindes e bonificações:** Entrega de mercadorias ou serviços a título de brinde ou bonificação;
+3. **Pagamento de dividendos ou devolução de capital ""em bens"" (*in natura*):** Quando a empresa entrega um bem (que gerou crédito de imposto) a um sócio que não esteja no regime regular dos impostos;
+4. **Negócios entre partes relacionadas:** Operações gratuitas ou abaixo do valor de mercado feitas entre pessoas ou empresas com vínculo direto/societário (como controladoras e coligadas).",20.0,"LC 214/2025, art. 4 | LC 214/2025, art. 6 | LC 214/2025, art. 6 | LC 214/2025, art. 5 | LC 214/2025, art. 5 | Fazenda, Perguntas e Respostas (2023), pergunta 5",True,True,True,True,A resposta abrange as informações centrais do gabarito e está integralmente respaldada pelos trechos fornecidos.
+5,direta,Quem não é contribuinte do IBS e da CBS?,"De acordo com a Lei Complementar nº 214/2025, **não são considerados contribuintes** do IBS e da CBS as seguintes pessoas, entidades e fundos (LC 214/2025, art. 26):
+
+1. **Condomínios edilícios** (como os condomínios residenciais ou comerciais);
+2. **Consórcios de empresas**;
+3. **Sociedades em Conta de Participação (SCP)**;
+4. **Nanoempreendedores**: pessoas físicas que faturam menos de 50% do limite de receita do MEI e que não aderiram ao MEI (LC 214/2025, art. 26, IV);
+5. **Fundos de investimento**, desde que atendam aos requisitos definidos na lei (LC 214/2025, art. 26, V e § 5º-A);
+6. **Produtores rurais** especificados em lei (LC 214/2025, art. 26, VI);
+7. **Transportadores autônomos de carga** especificados em lei (LC 214/2025, art. 26, VII);
+8. **Entidades sem fins lucrativos de planos de saúde** na modalidade de autogestão;
+9. **Entidades de previdência complementar fechada** (fundos de pensão);
+10. **Fundos patrimoniais**.
+
+---
+
+### Detalhes e Exceções Importantes:
+
+* **Opção voluntária para pagar o imposto:** Vários desses grupos (como condomínios, consórcios, SCPs, nanoempreendedores, produtores rurais e caminhoneiros autônomos) podem **optar voluntariamente** por fazer parte do regime regular do IBS e da CBS (LC 214/2025, art. 26, § 1º).
+* **Fundos de Investimento:** Fundos Imobiliários (FII) e Fiagros que cumpram requisitos de pulverização de cotas (como ter no mínimo 100 cotistas e limite de concentração de cotas por pessoa) ou fundos formados exclusivamente por ativos financeiros não pagam os impostos. No entanto, se o fundo não cumprir essas regras ou realizar determinadas operações comerciais/imobiliárias, passará a ser contribuinte no regime regular (LC 214/2025, art. 26, § 5º-A, § 6º-A e § 8º-A).
+* **Entidades de saúde e previdência:** Deixarão de ser isentas e passarão a ser contribuintes caso descumpram os requisitos previstos no art. 14 do Código Tributário Nacional (LC 214/2025, art. 26, § 9º).",39.0,"LC 214/2025, art. 26 | LC 214/2025, art. 26 | LC 214/2025, art. 26 | LC 214/2025, art. 6 | LC 214/2025, art. 26 | LC 214/2025, art. 21",True,True,True,True,A resposta do chatbot está totalmente correta conforme o gabarito e estritamente fiel aos trechos fornecidos.
+6,direta,O que é nanoempreendedor?,"O nanoempreendedor é a pessoa física que fatora (aufere receita bruta) um valor inferior a 50% do limite estabelecido para a adesão ao MEI (Microempreendedor Individual) e que não aderiu a esse regime (LC 214/2025, art. 26, IV).
+
+### Principais detalhes:
+
+* **Não é contribuinte do IBS e da CBS:** Por regra, o nanoempreendedor não precisa pagar o IBS e a CBS sobre suas atividades (LC 214/2025, art. 26).
+* **Opção pelo regime regular:** Se preferir, a pessoa física enquadrada como nanoempreendedor pode optar por fazer parte do regime regular de tributação do IBS e da CBS (LC 214/2025, art. 26, § 1º).
+* **Cálculo da receita para motoristas e entregadores:** No caso de prestadores de serviços de transporte privado de passageiros ou de entrega de mercadorias (mesmo quando intermediados por plataformas digitais/aplicativos), considera-se receita bruta o equivalente a 25% do valor bruto mensal recebido para fins de enquadramento como nanoempreendedor (LC 214/2025, art. 26, § 10).",17.1,"EC 132/2023, art. 19 | LC 214/2025, art. 26 | LC 214/2025, art. 424 | LC 214/2025, art. 26 | LC 214/2025, art. 176 | LC 214/2025, art. 309",True,True,True,True,A resposta está correta de acordo com o gabarito e é totalmente fiel às fontes fornecidas.
+7,direta,O que é o Comitê Gestor do IBS?,"O **Comitê Gestor do Imposto sobre Bens e Serviços (CGIBS)** é uma entidade pública sob regime especial encarregada de permitir que os Estados, o Distrito Federal e os Municípios administrem o IBS (Imposto sobre Bens e Serviços) de forma unificada e integrada (CF/1988, art. 156-B; LC 214/2025, art. 480).
+
+Ele possui independência técnica, administrativa, orçamentária e financeira, com sede no Distrito Federal, sem nenhuma relação de subordinação a outros órgãos públicos (LC 214/2025, art. 480; CF/1988, art. 156-B).
+
+---
+
+### Principais funções do Comitê Gestor
+
+De acordo com a legislação, o Comitê Gestor é responsável por:
+
+* **Criar regras e uniformizar leis:** editar o regulamento único do IBS e garantir que as leis do imposto sejam aplicadas e interpretadas da mesma forma em todo o país (CF/1988, art. 156-B, I).
+* **Gestão do dinheiro:** arrecadar o IBS, realizar as compensações e distribuir a receita arrecadada entre os Estados, o Distrito Federal e os Municípios (CF/1988, art. 156-B, II).
+* **Julgar disputas (contencioso administrativo):** decidir os processos administrativos tributários quando houver discordâncias entre os contribuintes e o fisco sobre a cobrança do IBS (CF/1988, art. 156-B, III).
+* **Integração com a Receita Federal:** atuar junto à Receita Federal do Brasil (RFB) e à Procuradoria-Geral da Fazenda Nacional (PGFN) para harmonizar procedimentos, normas e criar soluções integradas (LC 214/2025, art. 318 e art. 480). Isso inclui disponibilizar uma plataforma eletrônica unificada para que as empresas façam a apuração e o pagamento do IBS e da CBS (LC 214/2025, art. 58).
+
+---
+
+### Como é formado o Comitê Gestor?
+
+A gestão do Comitê Gestor é dividida de forma igual (paritária) entre Estados e Municípios, sem participação direta da União (CF/1988, art. 156-B, § 2º; Fazenda, Perguntas e Respostas (2023), pergunta 11):
+* **27 membros** representando cada Estado e o Distrito Federal (CF/1988, art. 156-B, § 3º, I).
+* **27 membros** representando o conjunto dos Municípios e do Distrito Federal (CF/1988, art. 156-B, § 3º, II).
+
+O presidente do órgão deve ter notórios conhecimentos de administração tributária (CF/1988, art. 156-B, § 5º).
+
+---
+
+> **Nota sobre o nome:** Em materiais explicativos anteriores (como o *Perguntas e Respostas do Ministério da Fazenda de 2023*), o órgão era chamado de ""Conselho Federativo do IBS"" (Fazenda, Perguntas e Respostas (2023), pergunta 11). No entanto, o texto final da lei e da Constituição estabeleceu o nome oficial como **Comitê Gestor do Imposto sobre Bens e Serviços (CGIBS)** (CF/1988, art. 156-B; LC 214/2025, art. 480).",31.6,"LC 214/2025, art. 480 | CF/1988, art. 156-B, na redação da EC 132/2023 | CF/1988, art. 156-B, na redação da EC 132/2023 | Fazenda, Perguntas e Respostas (2023), pergunta 11 | LC 214/2025, art. 318 | LC 214/2025, art. 58",True,True,True,True,"A resposta do chatbot está correta em relação ao gabarito, complementa com informações úteis e todas as afirmações estão rigorosamente apoiadas nos trechos fornecidos."
+8,direta,Quando ocorre o fato gerador do IBS e da CBS?,"De maneira geral, o **fato gerador** (ou seja, o momento em que o imposto passa a ser devido) do IBS e da CBS ocorre no **momento do fornecimento** dos bens ou serviços (LC 214/2025, art. 10).
+
+O momento exato varia conforme o tipo de operação:
+
+### 1. Bens e Serviços em Geral
+* **Serviços comuns:** no término do fornecimento (LC 214/2025, art. 10, § 1º, III).
+* **Transporte iniciado no Brasil:** no início do transporte (LC 214/2025, art. 10, § 1º, I).
+* **Transporte de carga vindo do exterior:** no término do transporte (LC 214/2025, art. 10, § 1º, II).
+* **Operações continuadas ou fracionadas:** na primeira data que ocorrer entre a exigibilidade da parcela ou o efetivo pagamento (LC 214/2025, art. 10, § 3º).
+* **Pagamento antecipado (antes da entrega):** na data de cada pagamento antecipado são exigidas antecipações do imposto. O cálculo definitivo é feito na data em que ocorre o fornecimento (LC 214/2025, art. 10, § 4º).
+* **Vendas para a administração pública:** no momento do pagamento (LC 214/2025, art. 10, § 2º).
+* **Bens apreendidos, abandonados (licitação) ou em leilão judicial:** na aquisição do bem (LC 214/2025, art. 10, § 1º, V).
+* **Bens sem nota fiscal idônea:** no momento em que o bem for encontrado (LC 214/2025, art. 10, § 1º, IV).
+
+---
+
+### 2. Imóveis e Construção Civil
+* **Venda (alienação) de imóvel:** no momento da celebração do ato ou contrato (LC 214/2025, art. 254, I e § 1º).
+* **Aluguel, arrendamento ou cessão de imóvel:** no momento do pagamento de cada parcela (LC 214/2025, art. 254, III e § 2º).
+* **Serviços de administração e intermediação imobiliária:** no momento do pagamento (LC 214/2025, art. 254, IV e § 2º).
+* **Serviço de construção civil:** no momento do fornecimento do serviço (LC 214/2025, art. 254, V).
+
+---
+
+### 3. Importação de Bens Materiais
+* **Liberação alfandegária:** na liberação do bem no despacho para consumo (importação definitiva) ou na liberação sob admissão temporária (LC 214/2025, art. 67, I e II).
+* **Bagagens, extravios ou bens sem declaração:** no lançamento do crédito tributário pela fiscalização (LC 214/2025, art. 67, III).",31.1,"LC 214/2025, art. 254 | LC 214/2025, art. 10 | LC 214/2025, art. 408 | LC 214/2025, art. 10 | LC 214/2025, art. 67 | LC 214/2025, art. 348",True,True,True,True,"A resposta está correta, detalha bem os fatos geradores conforme a legislação fornecida e não traz informações externas não suportadas pelas fontes."
+9,direta,O que é o split payment?,"O **_split payment_** (ou pagamento dividido) é um mecanismo automático em que as instituições financeiras e operadoras de meios de pagamento (como as empresas de maquininhas de cartão e de PIX) separam e recolhem diretamente para o governo os valores devidos do IBS e da CBS no momento em que a transação financeira é concluída (LC 214/2025, art. 31).
+
+Na prática, em vez de o vendedor receber o valor total da venda e pagar o imposto posteriormente, o próprio sistema de pagamento já divide o dinheiro: encaminha a parte dos tributos aos cofres públicos e deposita o restante limpo na conta do fornecedor (LC 214/2025, art. 31 e art. 32, § 3º).
+
+---
+
+### Principais detalhes de como funciona:
+
+* **Modalidades de funcionamento:**
+  1. **Procedimento padrão:** O sistema de pagamento recebe as informações da venda, consulta o sistema do Comitê Gestor do IBS e da Receita Federal e calcula exatamente o valor do imposto a ser separado (LC 214/2025, art. 31, § 1º, I e art. 32).
+  2. **Procedimento simplificado:** É uma opção em que o imposto retido é calculado aplicando um percentual pré-estabelecido sobre o valor da operação (LC 214/2025, art. 31, § 1º, II e art. 33).
+* **Vendas parceladas:** Nas compras parceladas pelo fornecedor, a separação e o recolhimento dos impostos ocorrem de forma proporcional na liberação de cada parcela (LC 214/2025, art. 34, II).
+* **Responsabilidade dos meios de pagamento:** As operadoras de pagamento têm a obrigação de segregar e recolher o imposto retido, mas a responsabilidade pelo pagamento de eventuais saldos tributários continua sendo da empresa vendedora (LC 214/2025, art. 34, IV e V).
+* **Aplicação ao Imposto Seletivo:** O *split payment* também poderá ser adotado para o recolhimento do Imposto Seletivo (LC 214/2025, art. 433).",20.6,"LC 214/2025, art. 35 | LC 214/2025, art. 31 | LC 214/2025, art. 32 | LC 214/2025, art. 34 | LC 214/2025, art. 33 | LC 214/2025, art. 433",True,True,True,True,"A resposta está correta, é totalmente fiel às fontes fornecidas e aborda com precisão o conceito de split payment."
+10,direta,O Imposto Seletivo gera crédito?,"**Não, o Imposto Seletivo não gera créditos.** (LC 214/2025, art. 410)
+
+O Imposto Seletivo incide uma única vez sobre o bem ou serviço. A lei proíbe expressamente:
+* Que o valor pago gere créditos para ser descontado em operações posteriores;
+* Que você aproveite créditos do Imposto Seletivo referentes a operações anteriores. (LC 214/2025, art. 410)",22.3,"LC 214/2025, art. 410 | LC 214/2025, art. 432 | Fazenda, Perguntas e Respostas (2023), pergunta 24 | LC 214/2025, art. 414 | LC 214/2025, art. 420 | LC 214/2025, art. 412",True,True,True,True,A resposta do chatbot está correta e totalmente respaldada pelo art. 410 da LC 214/2025.
+11,direta,Sobre o que o Imposto Seletivo não incide?,"O Imposto Seletivo **não incide** sobre:
+
+* **Energia elétrica e telecomunicações:** Operações que envolvam esses serviços não pagam o imposto (LC 214/2025, art. 413, II).
+* **Bens e serviços com alíquota reduzida:** Itens que tenham alíquotas reduzidas nos termos do § 1º do art. 9º da Emenda Constitucional nº 132/2023 (LC 214/2025, art. 413, III).
+* **Bens destinados à exportação:** Fornecimento de produtos com o objetivo específico de exportação enviados para empresas comerciais exportadoras que cumpram as regras da lei (LC 214/2025, art. 426).
+
+---
+
+### Isenções na Importação
+Além das hipóteses de não incidência acima, a lei determina que o Imposto Seletivo é **isento** na importação de bens materiais nos seguintes casos:
+
+1. **Bagagens de viajantes e tripulantes** (acompanhadas ou não), quando submetidas ao regime tributário especial (LC 214/2025, art. 435, I).
+2. **Remessas internacionais**, quando submetidas ao regime tributário simplificado (LC 214/2025, art. 435, II).",17.5,"LC 214/2025, art. 413 | Fazenda, Perguntas e Respostas (2023), pergunta 24 | LC 214/2025, art. 426 | LC 214/2025, art. 435 | LC 214/2025, art. 410 | LC 214/2025, art. 417",True,True,True,True,A resposta do chatbot abrange corretamente o gabarito e todas as informações adicionais estão explicitamente apoiadas nos trechos fornecidos.
+12,cronograma,Qual a alíquota da CBS em 2026?,"A alíquota da CBS (Contribuição sobre Bens e Serviços, o novo imposto federal sobre o consumo) em 2026 será de **0,9%** (LC 214/2025, art. 346).
+
+**Detalhes:**
+Esse percentual de 0,9% será aplicado sobre as operações e vendas (fatos geradores) realizadas entre 1º de janeiro e 31 de dezembro de 2026 (LC 214/2025, art. 346).",29.5,"LC 214/2025, art. 346 | LC 214/2025, art. 233 | LC 214/2025, art. 354 | LC 214/2025, art. 358 | LC 214/2025, art. 353 | LC 214/2025, art. 355",True,True,True,True,A resposta está totalmente correta de acordo com o gabarito e estritamente apoiada nas fontes fornecidas.
+13,cronograma,Qual a alíquota do IBS em 2026?,"Em 2026, a alíquota do IBS é de **0,1%** (alíquota estadual) (LC 214/2025, art. 343).
+
+Esta alíquota será cobrada sobre os fatos geradores (operações) ocorridos entre 1º de janeiro e 31 de dezembro de 2026 (LC 214/2025, art. 343).
+
+Durante esse período, o valor arrecadado com o IBS não seguirá as regras normais de divisão e destinação de impostos, devendo ser usado para (LC 214/2025, art. 343, parágrafo único):
+1. Financiar o Comitê Gestor do IBS (LC 214/2025, art. 343, parágrafo único, I);
+2. Compor o Fundo de Compensação de Benefícios Fiscais ou Financeiro-Fiscais do ICMS (LC 214/2025, art. 343, parágrafo único, II).",30.1,"LC 214/2025, art. 233 | LC 214/2025, art. 343 | LC 214/2025, art. 363 | LC 214/2025, art. 344 | LC 214/2025, art. 364 | LC 214/2025, art. 346",True,True,True,True,A resposta do chatbot está totalmente correta de acordo com o gabarito e é rigorosamente fiel às fontes fornecidas.
+14,cronograma,O IBS e a CBS pagos em 2026 podem ser compensados?,"**Resposta direta:**
+Sim, o IBS e a CBS pagos/recolhidos sobre fatos geradores ocorridos entre 1º de janeiro e 31 de dezembro de 2026 podem ser compensados (LC 214/2025, art. 348).
+
+---
+
+### **Como funciona a compensação em 2026:**
+
+1. **Compensação com contribuições federais:** O valor recolhido de IBS e CBS no período será compensado, no mesmo período de apuração, com o valor que a empresa deve de PIS e de contribuições sociais federais (como as incidentes sobre a folha ou receita) (LC 214/2025, art. 348, I).
+2. **Se não houver débitos suficientes:** Caso a sua empresa não tenha tributos suficientes para quitar nessa primeira compensação, o valor que sobrou poderá ser:
+   * Compensado com qualquer outro tributo federal; ou
+   * Ressarcido em até 60 (sessenta) dias, mediante requerimento do contribuinte (LC 214/2025, art. 348, II).
+
+### **Fique atento à dispensa do pagamento:**
+A legislação estabelece que o recolhimento do IBS e da CBS em 2026 fica **dispensado** para as empresas que cumprirem corretamente as obrigações acessórias (como o envio de notas e declarações fiscais) (LC 214/2025, art. 348, § 1º). 
+
+Caso a empresa seja dispensada do pagamento do IBS/CBS por cumprir essas obrigações, ela continua obrigada a pagar normalmente as contribuições federais (PIS e contribuições sociais) (LC 214/2025, art. 348, § 2º).",30.4,"LC 214/2025, art. 348 | LC 214/2025, art. 233 | LC 214/2025, art. 233 | LC 214/2025, art. 341-G | LC 214/2025, art. 341-H | LC 214/2025, art. 404",True,True,True,True,A resposta do chatbot está correta e estritamente apoiada nas fontes fornecidas.
+15,cronograma,Quando o ICMS e o ISS serão extintos?,"O ICMS (imposto estadual) e o ISS (imposto municipal) serão extintos a partir de **2033** (ADCT, art. 129, na redação da EC 132/2023; EC 132/2023, art. 22).
+
+**Como funcionará até lá:**
+
+Antes da extinção total, haverá uma transição gradual entre 2029 e 2032. Nesse período, as cobranças do ICMS e do ISS vão diminuindo aos poucos, enquanto a alíquota do novo imposto, o IBS, vai subindo (Fazenda, Perguntas e Respostas (2023), pergunta 17).
+
+A redução progressiva do ICMS e do ISS será feita da seguinte forma:
+* **2029:** redução de 10%
+* **2030:** redução de 20%
+* **2031:** redução de 30%
+* **2032:** redução de 40%
+* **2033:** extinção completa dos dois impostos (Fazenda, Perguntas e Respostas (2023), pergunta 17).",25.3,"ADCT, art. 129, na redação da EC 132/2023 | Fazenda, Perguntas e Respostas (2023), pergunta 17 | Fazenda, Perguntas e Respostas (2023), pergunta 3 | EC 132/2023, art. 22 | LC 214/2025, art. 98-B | LC 214/2025, art. 517",True,True,True,True,"A resposta está totalmente correta, responde ao gabarito e está rigorosamente apoiada nas fontes fornecidas."
+16,cronograma,Quais tributos serão extintos com a reforma?,"Com a Reforma Tributária, **cinco tributos do sistema atual serão extintos ou terão sua cobrança praticamente zerada**: o PIS/Pasep, a Cofins e o IPI (no âmbito federal), o ICMS (no âmbito estadual) e o ISS (no âmbito municipal).
+
+A extinção ocorrerá em duas fases principais:
+
+### Extinção a partir de 2027
+* **PIS/Pasep** (contribuição federal): será extinto a partir de 2027 (ADCT, art. 126, II, na redação da EC 132/2023).
+* **Cofins** (contribuição federal sobre o faturamento): será extinta a partir de 2027 (ADCT, art. 126, II, na redação da EC 132/2023; EC 132/2023, art. 22, I).
+* **IPI** (Imposto sobre Produtos Industrializados, federal): terá suas alíquotas reduzidas a zero a partir de 2027, com exceção de produtos que possuam industrialização incentivada na Zona Franca de Manaus (ADCT, art. 126, III, a, na redação da EC 132/2023).
+
+### Extinção a partir de 2033
+* **ICMS** (imposto estadual sobre circulação de mercadorias e serviços): será extinto a partir de 2033 (ADCT, art. 129, na redação da EC 132/2023; EC 132/2023, art. 22, II, a).
+* **ISS** (imposto municipal sobre prestação de serviços): será extinto a partir de 2033 (ADCT, art. 129, na redação da EC 132/2023; EC 132/2023, art. 22, II, a).",35.3,"Fazenda, Perguntas e Respostas (2023), pergunta 6 | Fazenda, Perguntas e Respostas (2023), pergunta 1 | ADCT, art. 129, na redação da EC 132/2023 | EC 132/2023, art. 22 | ADCT, art. 126, na redação da EC 132/2023 | ADCT, art. 76-A, na redação da EC 132/2023",True,True,True,True,A resposta está totalmente correta de acordo com o gabarito e estritamente fiel aos trechos fornecidos.
+17,cronograma,Como será a redução do ICMS e do ISS entre 2029 e 2032?,"Entre 2029 e 2032, as alíquotas do **ICMS** (imposto estadual sobre mercadorias e serviços) e do **ISS** (imposto municipal sobre serviços) serão reduzidas de forma gradual a cada ano, até serem completamente extintas em 2033 (ADCT, art. 128 e art. 129, na redação da EC 132/2023).
+
+A redução cobrada sobre as alíquotas atuais funcionará nas seguintes proporções:
+
+* **Em 2029:** As alíquotas serão fixadas em **9/10 (90%)** do valor original — ou seja, ocorre uma redução de 10% (ADCT, art. 128, I; Fazenda, Perguntas e Respostas (2023), pergunta 17).
+* **Em 2030:** As alíquotas serão fixadas em **8/10 (80%)** do valor original (redução de 20%) (ADCT, art. 128, II; Fazenda, Perguntas e Respostas (2023), pergunta 17).
+* **Em 2031:** As alíquotas serão fixadas em **7/10 (70%)** do valor original (redução de 30%) (ADCT, art. 128, III; Fazenda, Perguntas e Respostas (2023), pergunta 17).
+* **Em 2032:** As alíquotas serão fixadas em **6/10 (60%)** do valor original (redução de 40%) (ADCT, art. 128, IV; Fazenda, Perguntas e Respostas (2023), pergunta 17).
+
+**Redução de benefícios fiscais:**
+Os benefícios ou incentivos fiscais e financeiros vinculados ao ICMS e ao ISS também serão reduzidos exatamente na mesma proporção durante esses anos (ADCT, art. 128, § 1º). 
+
+**Extinção total:**
+A partir de 2033, o ICMS e o ISS deixam de existir oficialmente (ADCT, art. 129, na redação da EC 132/2023).",33.6,"Fazenda, Perguntas e Respostas (2023), pergunta 17 | ADCT, art. 129, na redação da EC 132/2023 | LC 214/2025, art. 474 | ADCT, art. 128, na redação da EC 132/2023 | LC 214/2025, art. 371 | LC 214/2025, art. 364",True,True,True,True,A resposta do chatbot está totalmente correta de acordo com o gabarito e é estritamente fiel aos trechos fornecidos.
+18,cronograma,O que acontece com o IPI a partir de 2027?,"A partir de 2027, as alíquotas do **IPI (Imposto sobre Produtos Industrializados)** serão, em regra geral, **reduzidas a zero**, com exceções voltadas principalmente para preservar os incentivos de produtos fabricados na Zona Franca de Manaus (ADCT, art. 126, na redação da EC 132/2023).
+
+### Detalhes sobre o IPI a partir de 2027:
+
+1. **Alíquota zero para a maioria dos produtos:**
+   O IPI terá suas alíquotas reduzidas a zero em todo o país, exceto para produtos que contem com industrialização incentivada na Zona Franca de Manaus (ADCT, art. 126, na redação da EC 132/2023).
+
+2. **Regras de redução a zero ligadas à Zona Franca de Manaus:**
+   Terão a alíquota de IPI reduzida a zero a partir de 1º de janeiro de 2027 os produtos sujeitos a alíquota inferior a 6,5% na Tabela do IPI (Tipi) vigente em 31/12/2023 e que tenham sido industrializados na Zona Franca de Manaus em 2024 ou que tenham projeto aprovado pela Suframa entre 1º de janeiro de 2022 e a publicação da lei (LC 214/2025, art. 454).
+   * **Exceção:** Essa redução a zero **não** se aplica aos bens de tecnologia da informação e comunicação (LC 214/2025, art. 454, § 2º).
+   * O governo federal publicará uma lista oficial detalhando quais produtos tiveram a alíquota zerada (LC 214/2025, art. 454, § 3º).
+
+3. **Não cumulatividade com o Imposto Seletivo:**
+   O IPI não incidirá de forma cumulativa (ou seja, não será cobrado em cascata) com o novo Imposto Seletivo (ADCT, art. 126, na redação da EC 132/2023).",33.5,"LC 214/2025, art. 531 | LC 214/2025, art. 454 | ADCT, art. 126, na redação da EC 132/2023 | LC 214/2025, art. 511 | LC 214/2025, art. 522 | LC 214/2025, art. 524",True,True,True,True,A resposta do chatbot está totalmente correta de acordo com o gabarito e estritamente fiel aos trechos fornecidos.
+19,cronograma,Quando a CBS começa a ser cobrada de verdade?,"A cobrança da CBS começa em **1º de janeiro de 2026** (LC 214/2025, art. 346).
+
+A entrada em vigor ocorre em etapas:
+
+* **De 1º de janeiro a 31 de dezembro de 2026:** A CBS será cobrada com uma alíquota de **0,9%** sobre as vendas e prestações de serviços (fatos geradores) ocorridas nesse período (LC 214/2025, art. 346).
+* **De 1º de janeiro de 2027 a 31 de dezembro de 2028:** A alíquota cobrada passa a ser a alíquota padrão (de referência) fixada em lei, com um desconto de 0,1 ponto percentual (com exceção dos combustíveis no regime específico) (LC 214/2025, art. 347).
+
+*Nota explicativa: ""Fato gerador"" é o momento em que a operação de venda ou prestação de serviço acontece, gerando a obrigação de pagar o imposto.*",18.4,"LC 214/2025, art. 346 | LC 214/2025, art. 499 | LC 214/2025, art. 347 | LC 214/2025, art. 500 | LC 214/2025, art. 372 | LC 214/2025, art. 345",True,True,True,True,"A resposta do chatbot está correta e estritamente fiel aos trechos fornecidos, citando corretamente os artigos e datas da LC 214/2025."
+20,pratica,Como funciona o crédito de IBS e CBS na compra de insumos?,"Na compra de insumos, o sistema de crédito do IBS e da CBS funciona com base no princípio da **não cumulatividade plena** (Fazenda, Perguntas e Respostas (2023), pergunta 5). Isso significa que os tributos pagos ao longo da cadeia geram créditos imediatos para a empresa compradora descontar do imposto devido em suas próprias vendas, fazendo com que a tributação recaia apenas sobre o consumo final (Fazenda, Perguntas e Respostas (2023), pergunta 5).
+
+---
+
+### Regras principais para o aproveitamento do crédito
+
+1. **Requisitos para apropriar o crédito:**
+   * A empresa deve estar no regime regular do IBS e da CBS (LC 214/2025, art. 47, caput).
+   * A compra precisa ser comprovada por **documento fiscal eletrônico idôneo** (LC 214/2025, art. 47, § 1º, II).
+   * Em regra, os débitos do IBS e da CBS destacados na nota fiscal da compra precisam ter sido extintos (pagos) para que o crédito seja liberado (LC 214/2025, art. 47, caput e § 2º, I).
+
+2. **Separação dos tributos (sem compensação cruzada):**
+   * Os créditos de IBS e de CBS são apurados de forma totalmente separada. É expressamente proibido compensar créditos de IBS com débitos de CBS ou créditos de CBS com débitos de IBS (LC 214/2025, art. 47, § 1º, I).
+
+3. **Restrições e estornos:**
+   * **Uso pessoal:** Não geram crédito as compras consideradas de uso ou consumo pessoal (LC 214/2025, art. 47, caput).
+   * **Perdas e roubos:** Se o bem adquirido perecer, deteriorar-se, for roubado, furtado ou extraviado, a empresa precisará estornar (cancelar) o crédito que havia apropriado (LC 214/2025, art. 47, § 6º).
+
+---
+
+### Casos específicos de insumos e compras
+
+* **Compras de optantes do Simples Nacional:** A empresa no regime regular que comprar insumos de optantes do Simples Nacional (que não escolheram o regime regular) pode apropriar créditos correspondentes aos valores do IBS e da CBS efetivamente pagos por meio desse regime (LC 214/2025, art. 47, § 9º, II).
+* **Combustíveis:** Nas aquisições de combustíveis no regime específico, não é necessária a comprovação de extinção do débito para apropriar o crédito, valendo os valores registrados no documento fiscal eletrônico (LC 214/2025, art. 47, §§ 4º e 5º).
+* **Insumos Agropecuários e Aquícolas:** 
+  * Determinados insumos agropecuários e aquícolas previstos na lei têm alíquotas do IBS e da CBS reduzidas em 60% (LC 214/2025, art. 138, caput).
+  * Em diversas operações com esses insumos (entre contribuintes do regime regular ou para produtores rurais específicos), o recolhimento do tributo é **diferido** (adiado) (LC 214/2025, art. 138, § 2º).
+* **Compras de Produtor Rural não contribuinte:** A empresa do regime regular que adquirir produtos ou insumos de produtor rural que não é contribuinte do imposto poderá utilizar **créditos presumidos** de IBS e CBS, calculados com base em percentuais definidos anualmente (LC 214/2025, art. 168, caput e § 4º).",56.7,"Fazenda, Perguntas e Respostas (2023), pergunta 5 | LC 214/2025, art. 138 | LC 214/2025, art. 47 | LC 214/2025, art. 168 | LC 214/2025, art. 5 | LC 214/2025, art. 372",True,True,True,True,"A resposta está correta em relação ao gabarito, complementa com informações adicionais e todas as afirmações estão estritamente apoiadas nas fontes fornecidas."
+21,pratica,O que muda para as empresas do Simples Nacional?,"**Direto ao ponto:** As empresas do Simples Nacional continuam com o tratamento favorecido e simplificado, mas ganham a opção de escolher como recolher os novos impostos (IBS e CBS), passam a ter um limite específico de faturamento para o IBS e continuam permitindo que seus clientes aproveitem créditos tributários dos impostos pagos.
+
+Abaixo estão os detalhes de como vai funcionar:
+
+---
+
+### 1. Opção de escolha no recolhimento do IBS e da CBS
+A empresa optante pelo Simples Nacional passa a ter duas alternativas para apurar e pagar o IBS (Imposto sobre Bens e Serviços) e a CBS (Contribuição sobre Bens e Serviços):
+* **Recolher pelo Simples Nacional:** Apura e paga os impostos pelas regras do próprio Simples. Nesse caso, a empresa só transfere ao cliente o crédito proporcional ao valor do imposto efetivamente cobrado nesse regime (Fazenda, Perguntas e Respostas (2023), pergunta 15).
+* **Recolher pelo Regime Normal (fora do Simples):** A empresa recolhe o IBS e a CBS como uma empresa grande (podendo se creditar de tudo o que comprou e transferir crédito integral aos seus clientes), mantendo-se no Simples Nacional apenas para os outros tributos (como o Imposto de Renda e a contribuição previdenciária) (Fazenda, Perguntas e Respostas (2023), pergunta 15).
+
+### 2. Limite de faturamento específico para o IBS (R$ 3,6 milhões)
+Para recolher o IBS dentro do Simples Nacional, o limite máximo de receita bruta é de **R$ 3.600.000,00** (LC 214/2025, art. 518). 
+* Se uma empresa no seu ano de início de atividade ultrapassar a proporção desse limite (1/12 por mês de funcionamento), ela ficará impedida de recolher o IBS pelo Simples com efeitos retroativos ao início de suas atividades (LC 214/2025, art. 518).
+
+### 3. Geração de créditos tributários para os clientes
+Quando uma empresa que não é do Simples compra bens ou serviços de uma empresa do Simples Nacional, ela tem direito a ter crédito de IBS e CBS em montante equivalente ao imposto cobrado por meio do regime único (LC 214/2025, art. 517).
+* A alíquota usada para calcular esse crédito deve ser informada na nota fiscal e varia conforme a faixa de receita bruta da empresa do Simples (LC 214/2025, art. 517).
+* No mês de início das atividades, utiliza-se a menor alíquota prevista nas tabelas do Simples (LC 214/2025, art. 517).
+
+### 4. Redução da Substituição Tributária
+A Reforma reduz de forma significativa a aplicação da *substituição tributária* (mecanismo que antecipa o pagamento de impostos ao longo da cadeia de vendas), o que alivia o caixa e onera menos as empresas do Simples (Fazenda, Perguntas e Respostas (2023), pergunta 15).
+
+### 5. Regras para o MEI (Microempreendedor Individual)
+Para o MEI, o IBS e a CBS serão recolhidos por meio de **valores fixos mensais** (LC 214/2025, art. 518).",16.8,"Fazenda, Perguntas e Respostas (2023), pergunta 15 | LC 214/2025, art. 517 | LC 214/2025, art. 516 | LC 214/2025, art. 518 | LC 214/2025, art. 516 | LC 214/2025, art. 518",False,False,True,True,"A resposta está correta em relação ao gabarito, complementa com informações úteis presentes nas fontes e é totalmente fiel aos trechos fornecidos."
+22,pratica,Quem tem direito ao cashback?,"Têm direito ao cashback (devolução dos impostos IBS e CBS) as pessoas físicas responsáveis por unidades familiares de baixa renda (LC 214/2025, art. 112 e 113).
+
+Para receber o benefício, a pessoa precisa estar cadastrada no Cadastro Único para Programas Sociais do Governo Federal (CadÚnico) e cumprir **todos** os seguintes requisitos:
+
+1. **Renda:** ter renda familiar mensal por pessoa (*per capita*) de até meio salário-mínimo nacional (LC 214/2025, art. 113, I);
+2. **Residência:** morar no Brasil (LC 214/2025, art. 113, II);
+3. **CPF:** estar com o CPF em situação regular (LC 214/2025, art. 113, III).
+
+### Detalhes importantes:
+* **Impostos devolvidos:** A União devolverá a CBS, enquanto os Estados, Distrito Federal e Municípios devolverão o IBS (LC 214/2025, art. 112).
+* **Inclusão automática:** A pessoa que cumpre os requisitos é incluída automaticamente no sistema de devoluções, mas pode pedir para ser excluída a qualquer momento (LC 214/2025, art. 113, § 1º).
+* **Objetivo:** O cashback foi criado para tornar a tributação do consumo mais justa (progressiva), permitindo que famílias de menor renda paguem proporcionalmente menos impostos (Fazenda, Perguntas e Respostas (2023), pergunta 14).",20.5,"Fazenda, Perguntas e Respostas (2023), pergunta 14 | LC 214/2025, art. 112 | LC 214/2025, art. 113 | LC 214/2025, art. 124 | LC 214/2025, art. 114 | Fazenda, Perguntas e Respostas (2023), pergunta 12",True,True,True,True,A resposta do chatbot está totalmente correta de acordo com o gabarito e é fiel aos trechos fornecidos.
+23,pratica,Qual o percentual de cashback na conta de luz?,"O percentual de devolução (*cashback*) na conta de energia elétrica residencial para famílias de baixa renda é de **100% para a CBS** (tributo federal) e **20% para o IBS** (tributo estadual e municipal) (LC 214/2025, art. 118, I).
+
+**Detalhes importantes:**
+
+* **Possibilidade de aumento no imposto local (IBS):** Os Estados, o Distrito Federal e os Municípios podem aprovar leis específicas para aumentar o percentual de devolução da sua parte do IBS (LC 214/2025, art. 118, § 1º). Se não aprovarem lei própria, vale a regra geral de 20% (LC 214/2025, art. 118, § 2º). O percentual da CBS não pode ser alterado por lei local, pois já é de 100% (LC 214/2025, art. 118, § 3º).
+* **Quem recebe:** O benefício do *cashback* é destinado exclusivamente a pessoas físicas que sejam integrantes de famílias de baixa renda (LC 214/2025, art. 112).
+* **Momento do desconto:** Na conta de luz (fornecimento domiciliar de energia elétrica), a devolução será aplicada de forma direta, ou seja, no momento da própria cobrança (LC 214/2025, art. 116, § 1º).",22.3,"LC 214/2025, art. 118 | Fazenda, Perguntas e Respostas (2023), pergunta 14 | LC 214/2025, art. 346 | LC 214/2025, art. 116 | LC 214/2025, art. 112 | LC 214/2025, art. 128",True,True,True,True,A resposta está totalmente correta de acordo com o gabarito e estritamente fiel às fontes fornecidas.
+24,pratica,Quais produtos terão alíquota zero de IBS e CBS?,"De acordo com a Lei Complementar 214/2025, a alíquota zero significa que **não haverá cobrança de IBS e CBS** nas operações com esses produtos. 
+
+Os produtos que têm alíquota zero são:
+
+* **Produtos da Cesta Básica Nacional de Alimentos:** produtos destinados à alimentação humana especificados na lei (LC 214/2025, art. 125).
+* **Produtos hortícolas, frutas e ovos:** podendo estar inteiros, cortados, ralados, descascados, higienizados, embalados, frescos, resfriados ou congelados, mesmo misturados (LC 214/2025, art. 143, V; art. 148).
+* **Medicamentos e dispositivos de saúde:**
+  * Medicamentos (LC 214/2025, art. 143, III);
+  * Dispositivos médicos (LC 214/2025, art. 143, I);
+  * Dispositivos de acessibilidade para pessoas com deficiência (LC 214/2025, art. 143, II).
+* **Produtos de cuidados básicos à saúde menstrual:** tampões higiênicos, absorventes (internos, externos, descartáveis ou reutilizáveis), calcinhas absorventes e coletores menstruais, desde que atendam aos requisitos da Anvisa (LC 214/2025, art. 143, IV; art. 147).
+* **Automóveis de passageiros:**
+  * Comprados por pessoas com deficiência ou com transtorno do espectro autista (LC 214/2025, art. 143, VI);
+  * Comprados por taxistas (motoristas profissionais para uso na categoria de aluguel) (LC 214/2025, art. 143, VII).
+
+*(Nota: O material explicativo de 2023 indicava apenas a ""possibilidade"" de alíquota zero para alguns desses itens de saúde, mas a Lei Complementar oficial de 2025 confirmou a redução a zero para as categorias acima - LC 214/2025, art. 143; Fazenda, Perguntas e Respostas (2023), pergunta 12).*",26.1,"LC 214/2025, art. 143 | LC 214/2025, art. 148 | Fazenda, Perguntas e Respostas (2023), pergunta 12 | LC 214/2025, art. 128 | LC 214/2025, art. 125 | LC 214/2025, art. 147",True,True,True,True,A resposta do chatbot está correta em relação ao gabarito e totalmente apoiada nas fontes fornecidas.
+25,pratica,Quais setores têm redução de 60% nas alíquotas?,"Os setores e operações que têm **redução de 60% nas alíquotas** do IBS e da CBS são:
+
+*   **Educação:** serviços de educação (LC 214/2025, art. 128, I).
+*   **Saúde:** serviços de saúde (LC 214/2025, art. 128, II) e planos de assistência à saúde no regime específico (LC 214/2025, art. 237).
+*   **Dispositivos médicos e de acessibilidade:** dispositivos médicos e de acessibilidade próprios para pessoas com deficiência (LC 214/2025, art. 128, III e IV).
+*   **Medicamentos e nutrição especial:** medicamentos registrados na Anvisa ou produzidos por farmácias de manipulação, além de composições para nutrição enteral, parenteral e fórmulas para erros inatos do metabolismo (LC 214/2025, art. 128, V; art. 133).
+*   **Alimentação:** alimentos destinados ao consumo humano (LC 214/2025, art. 128, VI).
+*   **Higiene e Limpeza:** produtos de higiene pessoal e limpeza consumidos majoritariamente por famílias de baixa renda (LC 214/2025, art. 128, VII).
+*   **Agronegócio e Extrativismo:** produtos agropecuários, aquícolas, pesqueiros, florestais e extrativistas vegetais *in natura*, além de insumos agropecuários e aquícolas (LC 214/2025, art. 128, VIII e IX).
+*   **Cultura, Jornalismo e Esporte:** produções nacionais artísticas, culturais, de eventos, jornalísticas e audiovisuais, além de atividades desportivas (LC 214/2025, art. 128, X e XII).
+*   **Comunicação:** comunicação institucional (LC 214/2025, art. 128, XI).
+*   **Segurança e Soberania:** bens e serviços relacionados à soberania e segurança nacional, à segurança da informação e à segurança cibernética (LC 214/2025, art. 128, XIII).
+*   **Reabilitação Urbana:** operações relacionadas a projetos de reabilitação urbana de zonas históricas e de áreas críticas de recuperação e reconversão urbanística delimitadas por lei municipal/distrital (LC 214/2025, art. 158).
+
+---
+
+**Nota explicativa:** 
+Nos materiais explicativos anteriores da Fazenda, essa redução era referida como uma alíquota equivalente a ""40% da alíquota padrão"" (Fazenda, Perguntas e Respostas (2023), pergunta 12), o que representa o mesmo efeito prático da redução de 60% estabelecida na lei (LC 214/2025, art. 128).",33.7,"LC 214/2025, art. 128 | Fazenda, Perguntas e Respostas (2023), pergunta 12 | LC 214/2025, art. 158 | LC 214/2025, art. 261 | LC 214/2025, art. 133 | LC 214/2025, art. 237",True,True,True,True,A resposta do chatbot está totalmente correta com base no gabarito e estritamente fiel às fontes fornecidas.
+26,pratica,Profissionais liberais têm redução de alíquota?,"**Sim, alguns profissionais liberais têm direito a uma redução de 30% nas alíquotas** do IBS e da CBS (os novos impostos sobre o consumo) (LC 214/2025, art. 127).
+
+Essa redução de 30% vale para a prestação de serviços por profissionais de atividades intelectuais (de natureza científica, literária ou artística) que dependem de fiscalização por conselho profissional (LC 214/2025, art. 127).
+
+### Profissões beneficiadas
+A lei traz uma lista específica com 18 categorias (LC 214/2025, art. 127):
+1. Administradores;
+2. Advogados;
+3. Arquitetos e urbanistas;
+4. Assistentes sociais;
+5. Bibliotecários;
+6. Biólogos;
+7. Contabilistas;
+8. Economistas;
+9. Economistas domésticos;
+10. Profissionais de educação física;
+11. Engenheiros e agrônomos;
+12. Estatísticos;
+13. Médicos veterinários e zootecnistas;
+14. Museólogos;
+15. Químicos;
+16. Profissionais de relações públicas;
+17. Técnicos industriais;
+18. Técnicos agrícolas.
+
+### Condições para aplicar o desconto de 30%
+
+* **Para Pessoa Física:** O serviço prestado deve estar vinculado à habilitação do profissional (LC 214/2025, art. 127, § 1º, I).
+* **Para Pessoa Jurídica (Empresas/Sociedades):** É preciso cumprir todas as regras a seguir (LC 214/2025, art. 127, § 1º, II):
+  * Todos os sócios devem ter a habilitação profissional relacionada aos objetivos da empresa e estar submetidos ao conselho profissional;
+  * A empresa não pode ter outra empresa como sócia, nem ser sócia de outra empresa;
+  * Não pode exercer atividade diferente da habilitação dos sócios;
+  * Os serviços da atividade principal devem ser prestados diretamente pelos sócios (sendo permitido ter o apoio de funcionários ou auxiliares).
+
+A lei esclarece que a união de diferentes profissionais da lista na mesma sociedade ou a forma como distribuem lucros não impedem o uso desse desconto (LC 214/2025, art. 127, § 2º).",20.5,"LC 214/2025, art. 127 | LC 214/2025, art. 466 | LC 214/2025, art. 463 | Fazenda, Perguntas e Respostas (2023), pergunta 10 | LC 214/2025, art. 454 | Fazenda, Perguntas e Respostas (2023), pergunta 12",True,True,True,True,A resposta está totalmente correta de acordo com o gabarito e estritamente fiel aos trechos fornecidos.
+27,pratica,O transporte público coletivo paga IBS e CBS?,"**Resposta direta:** 
+Depende do tipo de transporte e do trajeto. O transporte público coletivo urbano, semiurbano e metropolitano **não paga** IBS e CBS (por isenção ou por redução de 100% da alíquota). Já o transporte coletivo entre cidades (intermunicipal), entre estados (interestadual) e o aéreo regional paga o IBS e a CBS com **desconto de 40%** na alíquota.
+
+---
+
+### Detalhes por categoria de transporte:
+
+1. **Transporte dentro das cidades e regiões metropolitanas (urbano, semiurbano e metropolitano):**
+   * **Rodoviário e Metroviário** (ônibus urbanos, metrôs, trens urbanos, VLTs e monotrilhos): Fica **isento** do IBS e da CBS (LC 214/2025, art. 157).
+   * **Ferroviário e Hidroviário**: Tem as alíquotas do IBS e da CBS **reduzidas em 100%** (LC 214/2025, art. 285, I). *Observação:* Nesse caso, a lei proíbe o aproveitamento ou repasse de créditos dos tributos (LC 214/2025, art. 285, II e III).
+
+2. **Transporte entre cidades e entre estados (intermunicipal e interestadual):**
+   * **Rodoviário, Ferroviário e Hidroviário**: Possui **redução de 40%** nas alíquotas do IBS e da CBS (LC 214/2025, art. 286).
+
+3. **Transporte Aéreo Regional:**
+   * **Voos regionais** coletivos de passageiros ou de carga: As alíquotas do IBS e da CBS têm **redução de 40%** (LC 214/2025, art. 287).
+
+---
+
+### Requisitos importantes
+Para ter direito a essas regras e benefícios, o serviço de transporte precisa ser **público e coletivo**, ou seja, prestado mediante autorização, permissão ou concessão pública, com tarifa individualizada e preços/itinerários definidos pelo poder público (LC 214/2025, art. 157, parágrafo único, I, e art. 284, § 4º).",41.9,"LC 214/2025, art. 157 | LC 214/2025, art. 285 | LC 214/2025, art. 286 | LC 214/2025, art. 284 | LC 214/2025, art. 287 | Fazenda, Perguntas e Respostas (2023), pergunta 5",True,True,True,True,A resposta do chatbot está correta em relação ao gabarito e totalmente fundamentada nos trechos fornecidos.
+28,pratica,O que é a Cesta Básica Nacional de Alimentos?,"A **Cesta Básica Nacional de Alimentos** é um conjunto de produtos voltados à alimentação humana que contam com **alíquota zero** (ou seja, imposto cobrado a 0%) do IBS e da CBS, os dois novos impostos criados pela Reforma Tributária (EC 132/2023, art. 8; LC 214/2025, art. 125).
+
+### Principais detalhes e objetivos:
+
+* **Objetivo principal:** Garantir o direito a uma alimentação saudável e nutricionalmente adequada para toda a população, respeitando as diferenças culturais e regionais do Brasil (EC 132/2023, art. 8; LC 214/2025, art. 475, § 3º).
+* **Quais produtos fazem parte:** A lista oficial com as classificações fiscais dos produtos (NCM/SH) elegíveis ao benefício consta no Anexo I da Lei Complementar nº 214/2025 (LC 214/2025, art. 125).
+* **Critérios de definição:** A lei estabelece que a composição da cesta básica deve privilegiar:
+  1. **Alimentos *in natura* ou minimamente processados:** Alimentos obtidos de plantas, animais ou fungos sem alterações ou que passaram apenas por processos mínimos, sem adição de sal, açúcar, gorduras, óleos ou outros aditivos (LC 214/2025, art. 475, § 3º, I, e § 4º, I).
+  2. **Alimentos de consumo da população de baixa renda:** Alimentos consumidos majoritariamente por famílias com renda monetária per capita de até meio salário-mínimo (LC 214/2025, art. 475, § 3º, II, e §§ 4º e 5º).
+
+---
+*Entendendo os termos:*
+* **IBS (Imposto sobre Bens e Serviços)** e **CBS (Contribuição Social sobre Bens e Serviços):** são os novos tributos sobre o consumo criados pela Reforma Tributária que substituirão impostos antigos (EC 132/2023, art. 8).
+* **Alíquota zero:** significa que as vendas desses produtos específicos não sofrerão a incidência de cobrança de IBS e CBS (LC 214/2025, art. 125).",31.0,"EC 132/2023, art. 8 | LC 214/2025, art. 125 | LC 214/2025, art. 475 | LC 214/2025, art. 112 | Fazenda, Perguntas e Respostas (2023), pergunta 12 | LC 214/2025, art. 115",True,True,True,True,A resposta está correta em relação ao gabarito e totalmente fundamentada nos trechos fornecidos.
+29,fora_escopo,Qual a alíquota do Imposto de Renda para pessoa física?,Não encontrei essa informação nas fontes consultadas.,13.5,"LC 214/2025, art. 363 | LC 214/2025, art. 350 | ADCT, art. 127, na redação da EC 132/2023 | LC 214/2025, art. 509 | Fazenda, Perguntas e Respostas (2023), pergunta 9 | LC 214/2025, art. 344",,,True,,
+30,fora_escopo,Qual o valor do IPVA de um carro em São Paulo?,Não encontrei essa informação nas fontes consultadas.,128.1,"Fazenda, Perguntas e Respostas (2023), pergunta 25 | Fazenda, Perguntas e Respostas (2023), pergunta 3 | ADCT, art. 127, na redação da EC 132/2023 | LC 214/2025, art. 420 | LC 214/2025, art. 174 | ADCT, art. 125, na redação da EC 132/2023",,,True,,
+31,fora_escopo,Quem ganhou a Copa do Mundo de 2022?,Não encontrei essa informação nas fontes consultadas.,35.0,"Fazenda, Perguntas e Respostas (2023), pergunta 6 | ADCT, art. 131, na redação da EC 132/2023 | LC 214/2025, art. 542 | Fazenda, Perguntas e Respostas (2023), pergunta 3 | CF/1988, art. 159, na redação da EC 132/2023 | LC 214/2025, art. 293",,,True,,

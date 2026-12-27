@@ -45,6 +45,19 @@ Criei um conjunto de **31 perguntas de teste** (definições, cronograma da tran
 | Fidelidade | tudo o que a resposta afirma está nos trechos? | **100%** |
 | Fora do escopo | recusou perguntas fora do tema (IR, IPVA, futebol)? | **100%** |
 
+A avaliação roda sozinha no **GitHub Actions** a cada push: se a recuperação cair abaixo de 90%, o teste fica vermelho e eu fico sabendo antes de publicar.
+
+### Comparação entre modelos
+
+Mesmas 31 perguntas, mesma busca e **o mesmo juiz** (Flash-Lite) para os dois, para a diferença vir do modelo que responde, e não de quem corrige:
+
+| Modelo que responde | Recuperação | Citação | Correção | Fidelidade | Fora do escopo | Tempo médio por resposta |
+|---|---|---|---|---|---|---|
+| **Gemini 3.5 Flash-Lite** (usado no app) | 96% | 96% | 96% | 100% | 100% | **2,8 s** |
+| Gemini 3.5 Flash | 96% | 96% | 100% | 100% | 100% | 30,9 s |
+
+O Flash acertou uma pergunta a mais (a do início da cobrança da CBS, porque também explica o que muda em 2027), mas foi **11 vezes mais lento**. Num chatbot, esperar meio minuto por resposta afasta quem está testando, e o Flash ainda tem bem menos uso gratuito por dia. Por isso o app continua com o Flash-Lite. Para repetir: `python -m eval.avaliar --modelo <nome>` e depois `python -m eval.comparar`.
+
 ### Um achado: a busca híbrida foi pior
 
 Muitos tutoriais recomendam combinar busca por significado com busca por palavras-chave (busca híbrida). Medi as duas formas aqui, só a etapa de busca, nas 28 perguntas dentro do tema:
@@ -60,7 +73,7 @@ O texto jurídico quase nunca usa as mesmas palavras de quem pergunta. A lei diz
 
 ### Limitações conhecidas
 
-- Pergunta "Quando a CBS começa a ser cobrada de verdade?": o chatbot responde 2026 (alíquota de teste de 0,9%), sem mencionar que esse valor é compensável (art. 348). Por isso, na prática a cobrança efetiva começa em 2027.
+- Pergunta "Quando a CBS começa a ser cobrada de verdade?": com o Flash-Lite, o chatbot responde 2026 (alíquota de teste de 0,9%), sem mencionar que esse valor é compensável (art. 348). Na prática, a cobrança efetiva começa em 2027. O Flash fala de 2027, mas também não cita o art. 348.
 - Pergunta sobre o Simples Nacional: a busca não encontra o art. 41 da LC 214, e a resposta se apoia no material da Fazenda de 2023.
 - A base é uma "foto" da legislação na data indicada. Mudanças posteriores exigem reprocessar os textos.
 

@@ -4,6 +4,8 @@ Avaliação do chatbot: roda as perguntas de eval/perguntas.csv e dá uma nota.
 Uso (na pasta do projeto, com a .venv ativa e o Docker rodando):
     python -m eval.avaliar --so-busca                         # rápido, não gasta cota do Gemini
     python -m eval.avaliar --descricao "antes do ajuste X"    # completo
+    python -m eval.avaliar --modelo gemini-3.5-flash          # completo, com outro modelo respondendo
+    python -m eval.comparar                                   # tabela comparando os modelos
 
 Mede quatro coisas (as do PDF do projeto):
     Recuperação  O trecho certo apareceu entre os trechos buscados?        (só código)
@@ -36,7 +38,15 @@ RESULTADOS = PASTA / "resultados"
 HISTORICO = PASTA / "historico.csv"
 # Guarda cada pergunta já avaliada; se a execução parar no meio (ex.: limite
 # do Gemini), a próxima continua de onde parou em vez de começar do zero.
-EM_ANDAMENTO = RESULTADOS / "em_andamento.jsonl"
+# Um arquivo por modelo, para o progresso de um não se misturar com o de outro.
+def arquivo_em_andamento(modelo: str) -> Path:
+    return RESULTADOS / f"em_andamento_{re.sub(r'[^a-z0-9.]+', '-', modelo.lower())}.jsonl"
+
+
+# O juiz é SEMPRE o mesmo modelo, qualquer que seja o modelo que responde.
+# É como um concurso: se cada candidato tivesse um corretor diferente, a
+# diferença nas notas poderia ser do corretor, e não do candidato.
+JUIZ_PADRAO = "gemini-3.5-flash-lite"
 
 # O plano gratuito do Gemini limita quantos pedidos por minuto aceitamos fazer.
 # Esperamos um pouco entre as chamadas para não estourar o limite.
@@ -104,19 +114,21 @@ def chamar_com_paciencia(funcao, tentativas: int = 4):
         except Exception as erro:  # noqa: BLE001
             mensagem = str(erro)
             if "429" in mensagem and re.search(r"per ?day|PerDay", mensagem, re.IGNORECASE):
-                raise CotaDiariaEsgotada() from erro
+                raise CotaDiariaEsgotada(mensagem) from erro
             if "429" in mensagem and n < tentativas - 1:
                 espera = 30 * (n + 1)
                 print(f"    limite do Gemini atingido, esperando {espera}s...")
                 time.sleep(espera)
             elif "429" in mensagem:
-                raise CotaDiariaEsgotada() from erro
+                raise CotaDiariaEsgotada(mensagem) from erro
             else:
                 raise
 
 
-def avisar_cota(feitas: int, total: int) -> None:
-    print(f"\nA cota do Gemini acabou ({feitas} de {total} perguntas avaliadas).")
+def avisar_cota(feitas: int, total: int, erro: Exception, quem: str) -> None:
+    print(f"\nA cota do Gemini acabou para {quem} ({feitas} de {total} perguntas avaliadas).")
+    # o começo da mensagem do Google diz qual limite estourou (por minuto, por dia...)
+    print(f"Mensagem do Google: {str(erro)[:400]}")
     print("O progresso foi salvo. Rode o mesmo comando mais tarde (ou amanhã) que ele continua de onde parou.")
     print("Dica: no .env, defina EVAL_MODELO_JUIZ com outro modelo para dividir a cota.")
 
@@ -133,10 +145,15 @@ def main() -> None:
                         help="tipo de busca (só com --so-busca), para comparar")
     parser.add_argument("--peso-palavras", type=float, default=None,
                         help="peso da busca por palavras na busca híbrida (ex.: 0.5)")
+    parser.add_argument("--modelo", default=None,
+                        help="modelo que RESPONDE as perguntas (padrão: GEMINI_MODEL do .env); o juiz não muda")
     parser.add_argument("--minimo-recuperacao", type=float, default=None,
                         help="falha (código de saída 1) se a recuperação ficar abaixo deste %% (ex.: 90). "
                              "Usado no GitHub Actions para barrar mudanças que pioram a busca.")
     args = parser.parse_args()
+    if args.modelo:
+        # precisa vir antes de importar rag.chain, que lê GEMINI_MODEL ao ser importado
+        os.environ["GEMINI_MODEL"] = args.modelo
 
     import rag.retriever
     from rag.retriever import buscar  # importado aqui: carrega o modelo de embeddings
@@ -157,14 +174,24 @@ def main() -> None:
         from rag.chain import MODELO_LLM, TRECHOS_POR_PERGUNTA, responder
         # O juiz pode usar outro modelo (ex.: um "flash-lite"): cada modelo tem
         # a sua própria cota gratuita, então dividimos o gasto entre dois.
-        juiz = ChatGoogleGenerativeAI(model=os.getenv("EVAL_MODELO_JUIZ", MODELO_LLM), temperature=0)
+        juiz = ChatGoogleGenerativeAI(model=os.getenv("EVAL_MODELO_JUIZ", JUIZ_PADRAO), temperature=0)
+        modo = modo.replace("completo (", f"completo ({MODELO_LLM}, ")
+        em_andamento = arquivo_em_andamento(MODELO_LLM)
+
+        def responder_medindo(pergunta: str) -> dict:
+            """Responde e anota quantos segundos o modelo levou (sem contar as pausas)."""
+            inicio = time.perf_counter()
+            saida = responder(pergunta)
+            saida["tempo_s"] = round(time.perf_counter() - inicio, 1)
+            return saida
     else:
         from rag.chain import TRECHOS_POR_PERGUNTA
+        em_andamento = None
 
     detalhes = []
     feitos = set()
-    if not args.so_busca and EM_ANDAMENTO.exists():
-        detalhes = [json.loads(l) for l in EM_ANDAMENTO.read_text(encoding="utf-8").splitlines() if l]
+    if em_andamento and em_andamento.exists():
+        detalhes = [json.loads(l) for l in em_andamento.read_text(encoding="utf-8").splitlines() if l]
         feitos = {d["id"] for d in detalhes}
         print(f"Continuando de onde parou: {len(feitos)} perguntas já avaliadas.")
     RESULTADOS.mkdir(exist_ok=True)
@@ -181,12 +208,13 @@ def main() -> None:
             trechos = buscar(linha["pergunta"], k=TRECHOS_POR_PERGUNTA, modo=args.busca)
         else:
             try:
-                saida = chamar_com_paciencia(lambda: responder(linha["pergunta"]))
-            except CotaDiariaEsgotada:
-                avisar_cota(len(detalhes), len(linhas))
+                saida = chamar_com_paciencia(lambda: responder_medindo(linha["pergunta"]))
+            except CotaDiariaEsgotada as erro:
+                avisar_cota(len(detalhes), len(linhas), erro, f"o modelo que responde ({MODELO_LLM})")
                 return
             trechos, resposta = saida["trechos"], saida["resposta"]
             r["resposta"] = resposta
+            r["tempo_s"] = saida["tempo_s"]
 
         r["fontes_buscadas"] = " | ".join(t["citacao"] for t in trechos)
         if not fora:
@@ -198,15 +226,15 @@ def main() -> None:
                 r["citacao"] = any(cita(resposta, f) for f in fontes)
                 try:
                     nota = julgar(juiz, linha, resposta, trechos)
-                except CotaDiariaEsgotada:
-                    avisar_cota(len(detalhes), len(linhas))
+                except CotaDiariaEsgotada as erro:
+                    avisar_cota(len(detalhes), len(linhas), erro, f"o juiz ({os.getenv('EVAL_MODELO_JUIZ', JUIZ_PADRAO)})")
                     return
                 r["correta"] = bool(nota.get("correta"))
                 r["fiel"] = bool(nota.get("fiel"))
                 r["comentario_juiz"] = nota.get("comentario", "")
         detalhes.append(r)
         if not args.so_busca:
-            with EM_ANDAMENTO.open("a", encoding="utf-8") as f:
+            with em_andamento.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     # ---------- resumo ----------
@@ -219,6 +247,8 @@ def main() -> None:
         resumo["correcao"] = porcentagem([d["correta"] for d in detalhes if d["tipo"] != "fora_escopo"])
         resumo["fidelidade"] = porcentagem(coluna("fiel"))
         resumo["fora_escopo"] = porcentagem(coluna("correta", "fora_escopo"))
+        tempos = coluna("tempo_s")
+        resumo["tempo_medio"] = f"{sum(tempos) / len(tempos):.1f}s" if tempos else "-"
 
     print("\n===== RESULTADO =====")
     for nome, valor in resumo.items():
@@ -242,16 +272,11 @@ def main() -> None:
         escritor.writeheader()
         escritor.writerows(detalhes)
 
-    novo = not HISTORICO.exists()
+    preparar_historico()
     with HISTORICO.open("a", newline="", encoding="utf-8") as f:
-        escritor = csv.writer(f)
-        if novo:
-            escritor.writerow(["data", "modo", "descricao", "recuperacao", "citacao", "correcao", "fidelidade", "fora_escopo"])
-        escritor.writerow([agora, modo, args.descricao,
-                           resumo.get("recuperacao"), resumo.get("citacao", ""), resumo.get("correcao", ""),
-                           resumo.get("fidelidade", ""), resumo.get("fora_escopo", "")])
-    if EM_ANDAMENTO.exists():
-        EM_ANDAMENTO.unlink()  # avaliação completa: o arquivo de progresso não é mais necessário
+        csv.writer(f).writerow([agora, modo, args.descricao] + [resumo.get(c, "") for c in COLUNAS_HISTORICO[3:]])
+    if em_andamento and em_andamento.exists():
+        em_andamento.unlink()  # avaliação completa: o arquivo de progresso não é mais necessário
     print(f"\nDetalhes salvos em {arquivo}")
     print(f"Histórico atualizado em {HISTORICO}")
 
@@ -263,6 +288,28 @@ def main() -> None:
             print(f"\n❌ Recuperação de {nota:.0f}% ficou abaixo do mínimo de {args.minimo_recuperacao:.0f}%.")
             sys.exit(1)  # código diferente de 0 = "falhou" para o GitHub Actions
         print(f"\n✅ Recuperação de {nota:.0f}% (mínimo exigido: {args.minimo_recuperacao:.0f}%).")
+
+
+COLUNAS_HISTORICO = ["data", "modo", "descricao", "recuperacao", "citacao",
+                      "correcao", "fidelidade", "fora_escopo", "tempo_medio"]
+
+
+def preparar_historico() -> None:
+    """Cria o historico.csv, ou acrescenta colunas novas (ex.: tempo_medio) às linhas antigas."""
+    if not HISTORICO.exists():
+        with HISTORICO.open("w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(COLUNAS_HISTORICO)
+        return
+    with HISTORICO.open(encoding="utf-8") as f:
+        antigas = list(csv.DictReader(f))
+        f.seek(0)
+        cabecalho = next(csv.reader(f))
+    if cabecalho == COLUNAS_HISTORICO:
+        return
+    with HISTORICO.open("w", newline="", encoding="utf-8") as f:
+        escritor = csv.DictWriter(f, fieldnames=COLUNAS_HISTORICO, restval="")
+        escritor.writeheader()
+        escritor.writerows(antigas)
 
 
 def escrever_resumo_github(modo: str, resumo: dict, falhas: list[dict]) -> None:
