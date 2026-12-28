@@ -35,7 +35,9 @@ from ingest.enriquecer import enriquecer  # noqa: E402
 
 # Modelo de embeddings: gratuito, roda no seu computador e entende português.
 # Cada texto vira uma lista de 1024 números.
-MODELO = "BAAI/bge-m3"
+# Nome no Hugging Face ou uma pasta local. No Cloud Run, EMBED_MODELO aponta para
+# a cópia já convertida para fp16 dentro da imagem (deploy/converter_fp16.py).
+MODELO = os.getenv("EMBED_MODELO", "BAAI/bge-m3")
 DIMENSOES = 1024
 
 # Quantos chunks o modelo processa de uma vez. Se faltar memória, diminua.
@@ -91,7 +93,7 @@ def carregar_modelo() -> SentenceTransformer:
 
     dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
     # EMBED_PRECISAO=fp16 guarda cada número do modelo em 2 bytes em vez de 4.
-    # Usamos na versão publicada (Streamlit Cloud, limite de ~2,7 GB): medido
+    # Usamos na versão publicada (Cloud Run): medido
     # em 2026-12-15 com deploy/medir_memoria.py, ficou em ~1,8 GB e com
     # vetores 0,9998 parecidos com os do fp32, então os vetores já salvos
     # no banco (fp32) continuam valendo. No PC, o padrão segue fp32.

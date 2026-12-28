@@ -18,9 +18,13 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 2º o modelo (2,3 GB), baixado UMA vez na construção. Assim o app não precisa
-# baixar nada ao acordar: só carrega do disco, o que deixa a 1ª visita mais rápida.
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-m3')"
+# 2º o modelo, baixado e convertido para fp16 UMA vez na construção (veja
+# deploy/converter_fp16.py). Guardamos só a versão fp16 (1,1 GB) e apagamos a
+# original (2,3 GB): o app carrega direto a versão menor, sem estourar a memória.
+COPY deploy/converter_fp16.py deploy/
+RUN python deploy/converter_fp16.py /modelo/bge-m3-fp16 && rm -rf /modelo/hub /modelo/xet
+ENV EMBED_MODELO=/modelo/bge-m3-fp16 \
+    HF_HUB_OFFLINE=1
 
 # 3º o nosso código (muda sempre, por isso vem por último)
 COPY . .
