@@ -8,3 +8,4 @@ data,modo,descricao,recuperacao,citacao,correcao,fidelidade,fora_escopo,tempo_me
 2026-12-16_074038,completo (busca vetorial),"flash-lite, juiz vendo trechos inteiros",96%,96%,96%,100%,100%,
 2026-12-26_150534,"completo (gemini-3.5-flash-lite, busca vetorial)",comparação de modelos,96%,96%,96%,100%,100%,2.8s
 2026-12-27_120738,"completo (gemini-3.5-flash, busca vetorial)",comparação de modelos,96%,96%,100%,100%,100%,30.9s
+2026-12-28_115358,so-busca vetorial,"base de 28/12 com LC 227, LC 242 e comunicado",97%,,,,,

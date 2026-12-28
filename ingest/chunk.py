@@ -15,16 +15,16 @@ Saída: um arquivo JSONL (uma linha = um chunk em formato JSON) com o
 texto e os metadados de cada pedaço.
 """
 
+import argparse
 import json
 import re
-import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 # Dados da fonte (depois vamos ler isso do data/fontes.csv para várias leis)
 LEI = "LC 214/2025"
 LINK = "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
-DATA_FONTE = "2026-12-11"
+DATA_FONTE = "2026-12-28"
 
 # Tamanho máximo de um chunk, em caracteres. Acima disso o artigo é dividido.
 MAX_CARACTERES = 3000
@@ -164,11 +164,19 @@ def gerar_chunks(linhas: list[str]) -> list[Chunk]:
 
 
 def main() -> None:
-    if len(sys.argv) != 3:
-        print("Uso: python -m ingest.chunk <texto.txt> <saida.jsonl>")
-        sys.exit(1)
+    # Os padrões são os da LC 214; para outra lei do Planalto, basta informar
+    # nome, link e data. Ex.: --lei "LC 227/2026" --link https://... --data 2026-12-28
+    global LEI, LINK, DATA_FONTE
+    parser = argparse.ArgumentParser(description="Divide o texto de uma lei em chunks (um por artigo).")
+    parser.add_argument("entrada", type=Path, help="texto gerado pelo extract.py")
+    parser.add_argument("saida", type=Path, help="arquivo .jsonl de saída")
+    parser.add_argument("--lei", default=LEI, help='como citar, ex.: "LC 227/2026"')
+    parser.add_argument("--link", default=LINK, help="endereço da lei no Planalto")
+    parser.add_argument("--data", default=DATA_FONTE, help="data em que o texto foi baixado (AAAA-MM-DD)")
+    args = parser.parse_args()
+    LEI, LINK, DATA_FONTE = args.lei, args.link, args.data
 
-    entrada, saida = Path(sys.argv[1]), Path(sys.argv[2])
+    entrada, saida = args.entrada, args.saida
     linhas = entrada.read_text(encoding="utf-8").splitlines()
     chunks = gerar_chunks(linhas)
 

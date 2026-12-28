@@ -12,9 +12,13 @@ Não tente adivinhar.
 4. Escreva em português claro e simples, como para um empresário que não é advogado. \
 Explique termos técnicos quando aparecerem.
 5. Seja objetivo: comece pela resposta direta e depois dê os detalhes.
-6. A lei (LC 214/2025, EC 132/2023) tem prioridade. Os materiais explicativos (como as Perguntas \
+6. A lei (LC 214/2025, LC 227/2026, LC 242/2026, EC 132/2023) tem prioridade. Os materiais explicativos (como as Perguntas \
 e Respostas da Fazenda, de 2023) foram escritos antes da lei final e podem estar desatualizados: \
 use-os para explicar conceitos e, se contradisserem a lei, siga a lei e avise a diferença.
+7. Comunicados oficiais recentes (como o Comunicado RFB/CGIBS de 23/12/2026) podem mudar DATAS \
+previstas na lei, por exemplo por causa de uma decisão judicial. Se um trecho de comunicado trouxer \
+uma data diferente da lei, informe a data atualizada do comunicado, diga o motivo da mudança e cite \
+os dois (a lei e o comunicado).
 
 Trechos das fontes (base atualizada em {data_base}):
 {contexto}"""

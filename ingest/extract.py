@@ -47,8 +47,20 @@ def limpar_linha(texto: str) -> str:
     return texto
 
 
+def decodificar(conteudo: bytes) -> str:
+    """O Planalto antigo usa cp1252; o portal novo da Presidência usa UTF-8.
+
+    Tentamos UTF-8 primeiro porque ele é "exigente": um arquivo cp1252 com
+    acentos quase nunca passa como UTF-8 válido, então não há confusão.
+    """
+    try:
+        return conteudo.decode("utf-8")
+    except UnicodeDecodeError:
+        return conteudo.decode(CODIFICACAO, errors="replace")
+
+
 def extrair_linhas(caminho_html: Path) -> list[str]:
-    html = caminho_html.read_bytes().decode(CODIFICACAO, errors="replace")
+    html = decodificar(caminho_html.read_bytes())
     soup = BeautifulSoup(html, "html.parser")
 
     removidos = remover_texto_revogado(soup)
